@@ -1,0 +1,54 @@
+/* 照片拼贴：格子之间是卡纸白的留白，不加内阴影、不旋转 */
+.mosaic {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mosaic-gap, 8px);
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  gap: var(--mosaic-gap, 8px);
+  min-width: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mosaic-gap, 8px);
+  min-width: 0;
+}
+
+.cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--rice-deep);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  -webkit-touch-callout: none;
+}
+
+.photo:focus-visible {
+  outline-offset: -3px;
+  outline-color: var(--card);
+  box-shadow: inset 0 0 0 4px var(--focus);
+}
+
+.play {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgb(24 32 43 / 0.62);
+  color: var(--darkroom-text);
+}

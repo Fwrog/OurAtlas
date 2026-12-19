@@ -1,0 +1,61 @@
+/*
+ * 外壳：顶栏（桌面）/ 底栏（手机）、背后的大地图、信纸抽屉或全屏页面。
+ * --sheet-top：抽屉上沿让出的高度（顶栏），抽屉自己读它。
+ * --bottom-nav-height：由外壳写在根元素上（手机且有底栏时），抽屉、提示条据此让位。
+ */
+.shell {
+  --sheet-top: calc(var(--topbar-height) + var(--safe-top));
+  --map-safe-top: 0px;
+  min-height: 100dvh;
+  background: var(--sea);
+}
+
+.shell[data-layout='full'] {
+  background: var(--rice);
+}
+
+/* 地图所在的区域：顶栏以下、底栏以上。全屏页面时藏起来但不卸载，回来时地图还在原处。 */
+.stage {
+  position: fixed;
+  top: var(--sheet-top);
+  right: 0;
+  bottom: var(--bottom-nav-height, 0px);
+  left: 0;
+}
+
+.shell[data-layout='full'] .stage {
+  visibility: hidden;
+}
+
+/* 桌面：同步提示在右上角「…」的左边 */
+.notice {
+  position: absolute;
+  top: var(--space-3);
+  right: calc(var(--space-3) + var(--touch-target) + var(--space-2) + var(--safe-right));
+  z-index: var(--z-map-ui);
+  max-width: min(440px, calc(100% - 160px));
+}
+
+.notice:empty {
+  display: none;
+}
+
+/* 页面用 PageTitle 接管标题时，默认标题让位（同一帧里就藏起来，不闪） */
+.titleSlot:not(:empty) + .defaultTitle {
+  display: none;
+}
+
+.actionsSlot {
+  display: contents;
+}
+
+.full {
+  min-height: 100dvh;
+}
+
+@media (max-width: 767px) {
+  .shell {
+    --sheet-top: 0px;
+    --map-safe-top: var(--safe-top);
+  }
+}

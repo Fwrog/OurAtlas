@@ -1,0 +1,186 @@
+/* 地图上的明信片：桌面锚在邮票旁边，手机是从底部升起的半张。 */
+.float {
+  position: relative;
+  outline: none;
+}
+
+.float:focus-visible > :first-child {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  z-index: 2;
+}
+
+.name {
+  font-family: var(--font-hand);
+  font-size: var(--hand-subtitle);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.area {
+  color: var(--ink-soft);
+  font-size: var(--ui-sm);
+}
+
+.cover {
+  position: relative;
+  touch-action: pan-y;
+}
+
+.flip {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  transform: translateX(-50%);
+}
+
+.count {
+  min-width: 3.2em;
+  padding: 2px 8px;
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  color: var(--ink-soft);
+  font-size: var(--ui-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.contents {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.entries {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: var(--space-2) 0 0;
+  border-top: 1px dashed var(--rule);
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: var(--touch-target);
+  margin: 0 -6px;
+  padding: 2px 6px;
+  border-radius: var(--radius-paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .entry:hover {
+    background: var(--hover-wash);
+  }
+}
+
+.entryText {
+  display: grid;
+  min-width: 0;
+}
+
+.entryTime {
+  color: var(--ink-soft);
+  font-size: var(--ui-xs);
+  line-height: 1.4;
+}
+
+.entryTitle {
+  overflow: hidden;
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: 1.5;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.untitled {
+  color: var(--ink-soft);
+}
+
+.earlier {
+  color: var(--ink-soft);
+  font-size: var(--ui-xs);
+}
+
+/* 心愿：虚线框起来的一张便笺 */
+.wish {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1.5px dashed var(--blue-line);
+  border-radius: var(--radius-paper);
+}
+
+.wishTitle {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  line-height: var(--leading-hand);
+  overflow-wrap: anywhere;
+}
+
+.wishMark {
+  flex: none;
+  color: var(--blue);
+  font-size: var(--hand-caption);
+}
+
+.wishNote {
+  color: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: var(--leading-caption);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+/* 手机：半张明信片 */
+.sheet {
+  --sheet-width: 400px;
+}
+
+.sheetCover {
+  position: relative;
+  margin-bottom: var(--space-1);
+  padding: 8px;
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.sheetStamp {
+  position: absolute;
+  top: -12px;
+  right: -6px;
+  line-height: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}

@@ -1,0 +1,43 @@
+.spinner {
+  display: inline-flex;
+  flex: none;
+  color: inherit;
+  vertical-align: middle;
+}
+
+.spinner svg {
+  animation: spin 0.9s linear infinite;
+}
+
+.track,
+.arc {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.track {
+  opacity: 0.2;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 减少动态效果时不旋转，改为缓慢明暗 —— 仍然看得出「还在进行」。 */
+@media (prefers-reduced-motion: reduce) {
+  .spinner svg {
+    animation: pulse 1.6s ease-in-out infinite !important;
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

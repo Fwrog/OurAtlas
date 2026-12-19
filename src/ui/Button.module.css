@@ -1,0 +1,220 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 0;
+  height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-paper);
+  font-family: var(--font-ui);
+  font-size: var(--ui-base);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--dur-press) var(--ease-paper),
+    border-color var(--dur-press) var(--ease-paper),
+    color var(--dur-press) var(--ease-paper),
+    transform var(--dur-press) var(--ease-paper);
+}
+
+/* 按下去：纸被轻轻压了一下 */
+.button:not(:disabled, [aria-disabled='true']):active {
+  transform: scale(0.97);
+}
+
+.button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.button:disabled,
+.button[aria-disabled='true']:not(.loading) {
+  opacity: 0.5;
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.block {
+  display: flex;
+  width: 100%;
+}
+
+/* 尺寸 */
+.sm {
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  font-size: var(--ui-sm);
+  gap: var(--space-1-5);
+}
+
+/* 小按钮看起来只有 32px 高，可点区域补到 40px（触屏补到 44px）。 */
+.sm::before,
+.md::before {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.md::before {
+  inset: 0;
+}
+
+@media (pointer: coarse) {
+  .sm::before {
+    inset: -6px 0;
+  }
+
+  .md::before {
+    inset: -2px 0;
+  }
+}
+
+.md {
+  height: var(--control-height);
+}
+
+.lg {
+  height: var(--control-height-lg);
+  padding: 0 28px;
+  font-size: var(--ui-input);
+}
+
+/* 主操作：酒红底、卡纸白字。每屏只有一个。 */
+.primary {
+  background: var(--wine);
+  color: var(--on-wine);
+  box-shadow: var(--shadow-press);
+}
+
+.primary:not(:disabled, [aria-disabled='true']):active {
+  background: var(--wine-press);
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .primary:not(:disabled, [aria-disabled='true']):hover {
+    background: var(--wine-press);
+  }
+}
+
+/* 其他操作：卡纸上一圈雾蓝线 */
+.secondary {
+  background: var(--card);
+  border-color: var(--blue-line);
+  color: var(--ink);
+}
+
+.secondary:not(:disabled, [aria-disabled='true']):active {
+  background: var(--rice-deep);
+}
+
+@media (hover: hover) {
+  .secondary:not(:disabled, [aria-disabled='true']):hover {
+    border-color: var(--ink-soft);
+  }
+}
+
+/* 不抢眼的操作 */
+.ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.ghost:not(:disabled, [aria-disabled='true']):active {
+  background: var(--press-wash);
+}
+
+@media (hover: hover) {
+  .ghost:not(:disabled, [aria-disabled='true']):hover {
+    background: var(--hover-wash);
+  }
+}
+
+/* 文字按钮：低饱和蓝，没有底，只在悬停时出下划线 */
+.text {
+  height: auto;
+  min-height: var(--control-height-sm);
+  padding: 0 var(--space-1);
+  color: var(--blue);
+  font-weight: var(--weight-regular);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgb(59 88 120 / 0.45);
+  text-underline-offset: 0.25em;
+}
+
+.text.lg {
+  padding: 0 var(--space-1);
+}
+
+/* 文字按钮看起来很小，可点区域补到 44px 高 */
+.text::before,
+.text.md::before,
+.text.sm::before {
+  inset: -6px -4px;
+}
+
+@media (hover: hover) {
+  .text:not(:disabled, [aria-disabled='true']):hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* 收不回来的操作：平时只是一圈铁锈红的线，不与主操作争抢 */
+.danger {
+  background: transparent;
+  border-color: rgb(155 44 26 / 0.55);
+  color: var(--danger);
+}
+
+.danger:not(:disabled, [aria-disabled='true']):active {
+  background: var(--danger-wash);
+  border-color: var(--danger);
+}
+
+@media (hover: hover) {
+  .danger:not(:disabled, [aria-disabled='true']):hover {
+    background: var(--danger-wash);
+    border-color: var(--danger);
+  }
+}
+
+/* 确认框里那个「确定要删」的按钮才是实心的（由 ConfirmDialog 使用） */
+.danger.solid {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--card);
+}
+
+.danger.solid:not(:disabled, [aria-disabled='true']):active {
+  background: var(--danger-press);
+  border-color: var(--danger-press);
+}
+
+@media (hover: hover) {
+  .danger.solid:not(:disabled, [aria-disabled='true']):hover {
+    background: var(--danger-press);
+    border-color: var(--danger-press);
+  }
+}

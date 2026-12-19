@@ -1,0 +1,160 @@
+.page {
+  padding-bottom: 32px;
+}
+
+.fallbackTitle {
+  margin: 8px 0 12px;
+  font-family: var(--font-hand);
+  font-size: var(--hand-page);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.form {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 4px 0 12px;
+  background: var(--card);
+}
+
+/* 手机上输入框至少 16px，iOS 不会自动放大 */
+.form input {
+  font-size: max(var(--ui-input), 16px);
+}
+
+.suggest {
+  margin-top: 16px;
+}
+
+.suggestLabel,
+.groupTitle {
+  margin: 0 0 10px;
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 一张张可以点的小纸签：文楷，卡纸白，一道雾蓝细边 */
+.hint {
+  min-height: var(--touch-target);
+  padding: 0 14px;
+  border: 1px solid var(--blue-line);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  cursor: pointer;
+  transition: background-color var(--dur-press) var(--ease-paper);
+}
+
+.hint:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .hint:hover {
+    background: var(--hover-wash);
+  }
+}
+
+.hint:active {
+  background: var(--press-wash);
+}
+
+.none {
+  margin: 24px 0 0;
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  line-height: var(--leading-hand);
+  color: var(--ink-soft);
+}
+
+.results {
+  display: grid;
+  gap: 32px;
+  margin-top: 12px;
+}
+
+.group {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.group > * {
+  justify-self: stretch;
+}
+
+.group > button {
+  justify-self: start;
+}
+
+.stories {
+  display: grid;
+}
+
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wishes {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wish {
+  display: grid;
+  gap: 2px;
+  min-height: var(--touch-target);
+  padding: 8px 4px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-paper);
+}
+
+li + li > .wish {
+  border-top: 1px solid var(--rule);
+}
+
+.wish:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .wish:hover .wishTitle {
+    color: var(--wine);
+  }
+}
+
+.wishTitle {
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.wishMeta {
+  font-size: var(--ui-sm);
+  color: var(--ink-faint);
+}

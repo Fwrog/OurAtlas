@@ -1,0 +1,2 @@
+.wrap { display: grid; gap: 9px; min-width: 0; }
+.wrap > button { justify-self: start; color: var(--text-link); font-size: 13px; padding: 3px 0; }

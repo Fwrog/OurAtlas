@@ -1,0 +1,24 @@
+.wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--wordmark-h) * 0.18);
+  color: var(--ink);
+  line-height: 1;
+}
+
+.svg {
+  display: block;
+  overflow: visible;
+}
+
+/* 「时空情书」：文楷，字距拉开，像信封上的寄件人 */
+.tagline {
+  font-family: var(--font-hand);
+  font-size: max(12px, calc(var(--wordmark-h) * 0.57));
+  letter-spacing: 0.32em;
+  color: var(--ink-soft);
+  /* 字距加在每个字后面，最后一个字后面的空白不要算进宽度 */
+  margin-right: -0.32em;
+  white-space: nowrap;
+}

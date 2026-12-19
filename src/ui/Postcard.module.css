@@ -1,0 +1,123 @@
+/*
+ * 明信片。--tilt 由 id 决定（只有带照片的卡倾斜），--pm-tilt 是邮戳压上去的角度。
+ */
+.postcard {
+  position: relative;
+  display: block;
+  min-width: 0;
+  perspective: 1400px;
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform var(--dur-turn) var(--ease-turn);
+}
+
+.face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: 10px 10px 16px;
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.front {
+  position: relative;
+}
+
+.textOnly .front {
+  padding-top: 16px;
+}
+
+.back {
+  transform: rotateY(180deg);
+  overflow: auto;
+}
+
+[data-motion='turn'][data-flipped] > .inner {
+  transform: rotateY(180deg);
+}
+
+/* 减少动态效果或低端设备：不翻转，交叉淡入 */
+[data-motion='fade'] > .inner {
+  transition: none;
+}
+
+[data-motion='fade'] .face {
+  transition: opacity 160ms linear;
+}
+
+[data-motion='fade'] .back {
+  transform: none;
+  opacity: 0;
+}
+
+[data-motion='fade'][data-flipped] .back {
+  opacity: 1;
+}
+
+[data-motion='fade'][data-flipped] .front {
+  opacity: 0;
+}
+
+@media (min-width: 768px) {
+  .face {
+    padding: 14px 14px 20px;
+  }
+
+  .textOnly .front {
+    padding-top: 20px;
+  }
+}
+
+.photo {
+  position: relative;
+}
+
+/* 邮戳：一半压在照片角上，一半在纸外 */
+.postmark {
+  position: absolute;
+  z-index: 1;
+  top: -14px;
+  right: -10px;
+  display: block;
+  line-height: 0;
+  transform: rotate(var(--pm-tilt, 0deg));
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.textOnly .postmark {
+  top: -12px;
+  right: -8px;
+}
+
+.text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding-top: 12px;
+}
+
+.textOnly .text {
+  padding-top: 0;
+}
+
+.image {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: var(--rice-deep);
+}
+
+.flip {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-2);
+}

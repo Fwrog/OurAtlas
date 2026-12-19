@@ -1,0 +1,131 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  /* 让焦点环不被裁掉 */
+  padding: 4px 2px;
+  margin: -4px -2px;
+}
+
+.scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll > * {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  max-width: 100%;
+  padding: 4px 12px;
+  border: 1px solid var(--blue-line);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--ui-base);
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-press) var(--ease-paper),
+    border-color var(--dur-press) var(--ease-paper),
+    color var(--dur-press) var(--ease-paper),
+    transform var(--dur-press) var(--ease-paper);
+}
+
+/* 可点区域补到 44px */
+.chip::before {
+  content: '';
+  position: absolute;
+  inset: -2px 0;
+}
+
+.chip:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .chip:hover:not(:disabled, .selected) {
+    border-color: var(--ink-soft);
+  }
+}
+
+.hand {
+  font-family: var(--font-hand);
+}
+
+.chip.hand {
+  font-size: var(--hand-caption);
+}
+
+/* 选中：酒红浅底，边加粗到 2px（内阴影，不挤动排版），前面再换成一个勾。不只靠颜色。 */
+.selected {
+  border-color: var(--wine);
+  background: var(--wine-wash);
+  color: var(--wine);
+  box-shadow: inset 0 0 0 1px var(--wine);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  color: inherit;
+}
+
+.icon:empty {
+  display: none;
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 识别出来的建议：虚线边，等人点一下确认 */
+.suggestion {
+  border-style: dashed;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.suggestion.selected {
+  border-style: solid;
+}
+
+.stack {
+  display: grid;
+  min-width: 0;
+}
+
+.suggestion .label {
+  font-size: var(--hand-caption);
+  white-space: nowrap;
+}
+
+.detail {
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: var(--ui-xs);
+  line-height: 1.35;
+}

@@ -1,0 +1,304 @@
+/* 口令信纸与建册信纸：一张信纸压在已经拆开的信封上 */
+
+.paper {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: min(560px, 100%);
+  min-width: 0;
+}
+
+/* 从信封里抽出来的：轻轻落到位；直接打开的：只淡入 */
+.paper[data-arrive='envelope'] .sheet {
+  animation: settle 200ms var(--ease-paper) both;
+}
+
+.paper[data-arrive='direct'] .sheet {
+  animation: fade var(--dur-fade) linear both;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.sheet {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 18px;
+  width: 100%;
+  max-width: none;
+  box-shadow: var(--shadow-card);
+}
+
+/* 信封垫在下面，只露出下半截和航空条纹 */
+.under {
+  z-index: 0;
+  margin: -150px 14px 0;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: var(--radius-paper);
+  color: var(--ink-soft);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.title {
+  padding-right: 40px;
+  font-size: var(--hand-subtitle);
+  line-height: 1.4;
+  outline: none;
+}
+
+.kicker {
+  padding-right: 40px;
+  color: var(--ink-soft);
+  font-size: var(--hand-caption);
+}
+
+.lead,
+.say {
+  color: var(--ink-soft);
+  font-size: var(--hand-body);
+  line-height: var(--leading-hand);
+}
+
+.say strong {
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 500;
+}
+
+.note {
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: var(--ui-sm);
+}
+
+/* 报错：酒红文字，不抖动 */
+.error {
+  color: var(--wine);
+  font-family: var(--font-ui);
+  font-size: var(--ui-base);
+  line-height: var(--leading-snug);
+}
+
+.who {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.who legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: var(--hand-body);
+}
+
+/* 名字用各自的墨水；选中时仍然是这个人的墨色，另有浅底和勾 */
+.who .person,
+.who .person[aria-pressed='true'] {
+  min-height: var(--touch-target);
+  padding-inline: 16px;
+  color: var(--ink-author);
+  font-size: var(--hand-body);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 16px;
+  margin-top: 4px;
+}
+
+.actions > :first-child:is(button, a):not(:last-child) {
+  margin-right: auto;
+}
+
+.step {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.pair {
+  display: grid;
+  gap: 16px;
+}
+
+/* ── 建册的几步 ─────────────────────────────────────── */
+
+.steps {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: var(--ui-xs);
+}
+
+.dot {
+  width: 22px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--rule);
+}
+
+.steps .done .dot {
+  background: var(--blue-line);
+}
+
+.steps [aria-current='step'] .dot {
+  background: var(--wine);
+}
+
+/* 手机上只写出当前这一步的名字 */
+.stepName {
+  display: none;
+}
+
+.steps [aria-current='step'] .stepName {
+  display: inline;
+  color: var(--ink);
+}
+
+/* ── 仓库 ───────────────────────────────────────────── */
+
+.repo {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.howto {
+  display: grid;
+  gap: 12px;
+  font-family: var(--font-ui);
+  font-size: var(--ui-sm);
+  line-height: var(--leading-normal);
+  color: var(--ink-soft);
+}
+
+.howto summary {
+  width: fit-content;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  color: var(--blue);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.howto ol {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0 12px;
+  padding-left: 1.4em;
+  overflow-wrap: anywhere;
+}
+
+/* ── 等待：小信封一开一合 ───────────────────────────── */
+
+.sealing {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+}
+
+.sealing svg {
+  flex: none;
+  color: var(--blue-line);
+}
+
+.sealingFlap {
+  transform-box: fill-box;
+  transform-origin: top;
+  animation: flap 1.4s var(--ease-turn) infinite alternate;
+}
+
+@keyframes flap {
+  to {
+    transform: scaleY(-0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sealingFlap {
+    animation: none;
+  }
+}
+
+.waiting {
+  justify-self: center;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--hand-title);
+  }
+
+  .pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .stepName {
+    display: inline;
+  }
+
+  .steps {
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+
+  .under {
+    margin: -170px 28px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  /* 键盘弹出时留出底部，口令和按钮不被挡住 */
+  .paper {
+    padding-bottom: var(--safe-bottom);
+  }
+
+  .under {
+    height: 170px;
+  }
+}

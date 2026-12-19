@@ -1,0 +1,165 @@
+.card {
+  width: 100%;
+}
+
+/* 整张卡都能点：标题链接的 ::after 铺满正面 */
+.cover {
+  color: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  font: inherit;
+}
+
+.cover::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: var(--radius-paper);
+}
+
+.cover:focus-visible {
+  outline: none;
+}
+
+.cover:focus-visible::after {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.title {
+  margin-top: 2px;
+  font-family: var(--font-hand);
+  font-size: var(--hand-subtitle);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.moment {
+  color: var(--wine);
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: 1.4;
+}
+
+.places {
+  color: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.missing {
+  color: var(--ink-faint);
+}
+
+.time,
+.revisit {
+  color: var(--ink-faint);
+  font-size: var(--ui-sm);
+  line-height: 1.5;
+}
+
+.revisit {
+  color: var(--blue);
+}
+
+.voices {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* 两个人的摘录：各最多 2 行，作者墨色，段首一道竖笔画，开头写名字（不只靠颜色区分） */
+.voice {
+  position: relative;
+  display: -webkit-box;
+  padding-left: 12px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  color: var(--ink-author, var(--ink));
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: var(--leading-caption);
+  overflow-wrap: anywhere;
+}
+
+.voice::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc((1em * var(--leading-caption) - 16px) / 2);
+  width: 2px;
+  height: 16px;
+  border-radius: 1px;
+  background: var(--ink-author, var(--ink));
+}
+
+.who {
+  font-weight: 700;
+}
+
+/* 主图下面一排 1:1 小图 */
+.extras {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 6px;
+  margin-bottom: var(--space-1);
+}
+
+.extra {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--rice-deep);
+}
+
+.more {
+  color: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* 信纸片段（没有照片）：红格左边线，摘录放宽到三行，不倾斜 */
+.text::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  width: 1px;
+  background: rgb(126 36 54 / 0.5);
+  pointer-events: none;
+}
+
+.text .title,
+.text .moment,
+.text .places,
+.text .time,
+.text .revisit,
+.text .voices,
+.text .more {
+  padding-left: 18px;
+}
+
+.text .voice {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+@media (min-width: 768px) {
+  .text::before {
+    left: 26px;
+  }
+}

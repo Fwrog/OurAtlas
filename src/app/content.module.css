@@ -1,0 +1,30 @@
+.stack, .group, .compact { display: grid; align-content: start; min-width: 0; gap: 20px; }
+.group { gap: 14px; }
+.compact { gap: 7px; }
+.stack > *, .group > *, .compact > * { min-width: 0; }
+.stack :is(h1, h2, h3), .group :is(h1, h2, h3) { overflow-wrap: anywhere; }
+.stack h1 { font-size: var(--text-2xl); }
+.stack h2 { font-size: 21px; }
+.stack h3 { font-size: 18px; }
+.stack a:not([class]), .group a:not([class]) { text-decoration: none; }
+.stack a:not([class]):hover, .group a:not([class]):hover { text-decoration: underline; }
+.row, .between { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.between { justify-content: space-between; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.hint, .error { font-size: var(--text-sm); color: var(--text-tertiary); }
+.error { color: var(--danger); }
+.text { font: var(--hand-body)/var(--leading-hand) var(--font-hand); overflow-wrap: anywhere; white-space: pre-wrap; }
+.section { display: grid; gap: 14px; min-width: 0; border-top: 1px dashed var(--line-strong); padding-top: 20px; }
+.section > * { min-width: 0; }
+.card { width: min(100%, 450px); background: var(--card); padding: clamp(22px, 5vw, 38px); border-radius: 4px; box-shadow: var(--shadow-overlay); }
+.card::before { display: block; content: ''; height: 6px; background: var(--airmail-stripe); }
+.center { text-align: center; justify-items: center; }
+.note { padding: 12px 15px; font-size: 14px; background: var(--surface-sunken); border-radius: 4px; }
+.empty { display: grid; gap: 18px; text-align: center; justify-items: center; padding: 45px 8px; color: var(--text-secondary); }
+.summary { cursor: pointer; font-weight: 500; margin-bottom: 12px; }
+.break { overflow-wrap: anywhere; white-space: pre-wrap; }
+.media { display: block; object-fit: contain; width: 100%; max-height: 52dvh; border-radius: 4px; }
+@media (max-width: 719px) {
+  .stack input, .stack select, .stack textarea { font-size: 16px; }
+  .card { max-width: calc(100vw - 36px); }
+}

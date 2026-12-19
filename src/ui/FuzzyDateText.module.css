@@ -1,0 +1,13 @@
+.time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 「时间待补」会落在卡纸、邮册、海、酒红浅底上：用次要墨，淡墨在后三种底上不达标。 */
+.unknown {
+  color: var(--text-secondary);
+}
+
+/* 两个人自己的说法：文楷 */
+.note {
+  font-family: var(--font-hand);
+}

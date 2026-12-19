@@ -1,0 +1,46 @@
+/* 信纸 */
+.sheet {
+  --line: calc(1em * var(--leading-hand));
+  position: relative;
+  max-width: 640px;
+  padding: 32px 28px 48px 52px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 1.125rem;
+  line-height: var(--leading-hand);
+}
+
+/* 红格信笺的左边线：装饰，50% 透明 */
+.sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 36px;
+  width: 1px;
+  background: rgb(126 36 54 / 0.5);
+  pointer-events: none;
+}
+
+.writing {
+  max-width: none;
+}
+
+/* 上沿 4px 航空条纹 */
+.airmail {
+  border-top: 4px solid transparent;
+  border-image: var(--airmail-stripe) 4;
+}
+
+@media (max-width: 767px) {
+  .sheet {
+    /* 右边 22px：和左边红线外的留白相称，字不贴边 */
+    padding: 24px 22px 40px 34px;
+    font-size: 1.0625rem;
+  }
+
+  .sheet::before {
+    left: 24px;
+  }
+}

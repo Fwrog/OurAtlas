@@ -1,0 +1,264 @@
+/* 时间线：按年分册的手账。宽度跟着抽屉走，用容器查询决定一列还是两列。 */
+.page {
+  container: timeline / inline-size;
+  padding-bottom: 32px;
+}
+
+.fallbackTitle {
+  margin: 8px 0 12px;
+  font-family: var(--font-hand);
+  font-size: var(--hand-page);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.dial {
+  margin: 0 0 8px;
+}
+
+/* 等你回一句：一行轻提示，不是横幅 */
+.pending {
+  margin: 12px 0 0;
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: var(--leading-caption);
+  color: var(--ink-soft);
+}
+
+.pending a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.sectionLabel {
+  margin: 0 0 8px;
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* 那年今天 */
+.onThisDay {
+  margin-top: 20px;
+}
+
+.dayList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dayItem {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 64px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-paper);
+}
+
+.dayItem:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .dayItem:hover .dayTitle {
+    color: var(--wine);
+  }
+}
+
+.dayPicture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 4px solid var(--card);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.dayText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dayWhen {
+  font-size: var(--ui-sm);
+  color: var(--ink-faint);
+}
+
+.dayTitle {
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* 重要时刻的插票条 */
+.moments {
+  margin-top: 24px;
+}
+
+/* 一年一册 */
+.volume {
+  margin-top: 40px;
+}
+
+.volume:first-of-type {
+  margin-top: 24px;
+}
+
+.volumeHead {
+  margin-bottom: 4px;
+}
+
+.year {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: var(--hand-year);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+/* 年份外面一圈淡酒红的断续环，像一枚只印了年份的邮戳 */
+.year::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -0.42em;
+  width: 1.3em;
+  height: 1.3em;
+  border: 1.5px dashed var(--wine-approx);
+  border-radius: 50%;
+  opacity: 0.35;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.volumeLinks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  margin: 6px 0 0;
+  font-size: var(--ui-sm);
+}
+
+.volumeLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.yearPlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unknownTitle {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: var(--hand-title);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.unknownNote {
+  margin: 4px 0 16px;
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: var(--leading-caption);
+  color: var(--ink-soft);
+}
+
+.unknownNote a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+
+/* 月份分隔：吸顶的书签，文楷加一道雾蓝虚线 */
+.month {
+  margin-top: 16px;
+}
+
+.monthLabel {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  margin: 0 0 16px;
+  background: var(--card);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-hand);
+  font-size: var(--hand-subtitle);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.monthLabel::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px dashed var(--blue-line);
+  opacity: 0.45;
+}
+
+.cards {
+  display: grid;
+  row-gap: 36px;
+  margin: 0;
+  padding: 0 4px;
+  list-style: none;
+}
+
+.cell {
+  min-width: 0;
+}
+
+/* 够宽时两列错落：偶数张往下错 32px，读的顺序还是时间顺序 */
+@container timeline (min-width: 520px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    row-gap: 48px;
+    align-items: start;
+    padding-bottom: 32px;
+  }
+
+  .cell:nth-child(even) {
+    transform: translateY(32px);
+  }
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 8px;
+}

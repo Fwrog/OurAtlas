@@ -1,0 +1,116 @@
+.stack {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* 公开配置还没读到时先不写收件人，免得「致未来的我们」闪一下再换成名字 */
+.stack[data-loading] h1,
+.stack[data-loading] h1 + p {
+  visibility: hidden;
+}
+
+.private {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: var(--ui-sm);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.private svg {
+  flex: none;
+}
+
+/* ── 陈列的分享：一排小明信片 ─────────────────────────── */
+
+.shelfWrap {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 880px;
+  min-width: 0;
+}
+
+.shelfTitle {
+  font-size: var(--hand-subtitle);
+  font-weight: 400;
+  text-align: center;
+  color: var(--ink);
+}
+
+.shelf {
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 18px 16px 22px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.shelf::-webkit-scrollbar {
+  display: none;
+}
+
+.featured {
+  flex: none;
+  width: 168px;
+  scroll-snap-align: start;
+}
+
+.featuredLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-paper);
+}
+
+.featuredLink:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 6px;
+}
+
+.featuredTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .stack {
+    gap: 28px;
+  }
+
+  .shelf {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
+    gap: 28px;
+  }
+
+  .featured {
+    width: 200px;
+  }
+}
+
+@media (hover: hover) {
+  .featuredLink:hover .featuredTitle {
+    text-decoration: underline;
+    text-decoration-color: var(--blue-line);
+    text-underline-offset: 3px;
+  }
+}

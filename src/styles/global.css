@@ -1,0 +1,252 @@
+/*
+ * 全局样式：reset、底色、默认字体、焦点环、view transition、动效降级。
+ * 入口处只需要 `import '@/styles/global.css'`，字体与变量都由这里带入。
+ */
+@import './fonts.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  color-scheme: light;
+  height: 100%;
+  scrollbar-color: rgb(94 119 145 / 0.55) transparent;
+  scrollbar-width: thin;
+}
+
+body {
+  min-height: 100%;
+  min-width: 320px;
+  background: var(--rice);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--ui-base);
+  line-height: var(--leading-normal);
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+  /* 中文排版：避头尾从严、行首标点挤压、中西文之间自动留空（后两项是渐进增强） */
+  line-break: strict;
+  text-spacing-trim: trim-start;
+  text-autospace: ideograph-alpha ideograph-numeric;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  isolation: isolate;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-hand);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+ul[role='list'],
+ol[role='list'],
+menu {
+  list-style: none;
+  padding: 0;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::placeholder {
+  color: var(--ink-faint);
+  opacity: 1;
+}
+
+::selection {
+  background: rgb(126 36 54 / 0.18);
+  color: var(--ink);
+}
+
+/* 焦点环：只在键盘操作时出现。2px 实线，外留 2px 间隔。 */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* 滚动条：细、雾蓝、不抢戏 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(94 119 145 / 0.5);
+  border-radius: var(--radius-full);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(74 85 104 / 0.8);
+  background-clip: content-box;
+  border: 3px solid transparent;
+}
+
+/* 两个人写的文字：页面里随处可以用这个类 */
+.hand {
+  font-family: var(--font-hand);
+  line-height: var(--leading-hand);
+}
+
+/* 只给读屏软件看的文字（组件版见 VisuallyHidden） */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+ * View transitions：由操作触发（照片进暗房、信纸过渡成阅读页）。
+ * 共享元素用 view-transition-name: m-<id>（见 src/ui/README.md 的 mediaTransitionName）。
+ * 根层只交叉淡入，不滑动。
+ */
+::view-transition-group(*) {
+  animation-duration: 300ms;
+  animation-timing-function: var(--ease-paper);
+}
+
+::view-transition-group(root) {
+  animation-duration: var(--dur-fade);
+}
+
+/*
+ * 减少动态效果：全站降级。位移类动画直接到终点，保留极短的过渡避免状态突变被错过。
+ * 跟手拖动（抽屉、暗房）是直接操作，不受影响；松手后的吸附改为瞬时。
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,223 @@
+/* 暗房里的说明层与信息层：底色由暗房给（--darkroom），这里只管字。 */
+.caption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.captionText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.captionLine {
+  margin: 0 0 4px;
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  line-height: var(--leading-caption);
+  color: var(--darkroom-text);
+  overflow-wrap: anywhere;
+}
+
+.where {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  color: var(--darkroom-soft);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 20px;
+  margin: 4px 0 0;
+}
+
+.links a,
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--focus-on-dark);
+  font: inherit;
+  font-size: var(--ui-sm);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.links a:focus-visible,
+.linkButton:focus-visible,
+.info a:focus-visible {
+  outline: 2px solid var(--focus-on-dark);
+  outline-offset: 2px;
+}
+
+.info {
+  display: grid;
+  gap: 20px;
+  max-width: 560px;
+}
+
+.info section {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+
+.info section > * {
+  max-width: 100%;
+}
+
+.infoTitle {
+  margin: 0 0 2px;
+  font-size: var(--ui-sm);
+  font-weight: 500;
+  color: var(--darkroom-soft);
+}
+
+.infoText {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  color: var(--darkroom-text);
+  overflow-wrap: anywhere;
+}
+
+.infoText a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.infoSoft {
+  margin: 0;
+  font-size: var(--ui-sm);
+  color: var(--darkroom-soft);
+}
+
+.infoSoft .linkButton {
+  margin-left: 12px;
+}
+
+.captionEditor {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+}
+
+.captionEditor textarea {
+  font-size: max(var(--ui-input), 16px);
+}
+
+.others {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.others li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  min-height: 32px;
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+}
+
+/* 浅色信纸浮层里的内容 */
+.dialogNote {
+  margin: 0 0 10px;
+  font-size: var(--ui-sm);
+  color: var(--ink-soft);
+}
+
+.newAlbum {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin-top: 20px;
+}
+
+.newAlbum > :first-child {
+  justify-self: stretch;
+}
+
+.choices {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 6px 8px;
+  border: 1px solid var(--blue-line);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.choice:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.choice:disabled {
+  border-style: dashed;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .choice:not(:disabled):hover {
+    background: var(--hover-wash);
+  }
+}
+
+.choicePicture {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+
+.choicePicture > * {
+  width: 48px;
+  height: 48px;
+}
+
+.choiceText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.choiceTitle {
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  overflow-wrap: anywhere;
+}
+
+.choiceMeta {
+  font-size: var(--ui-sm);
+  color: var(--ink-soft);
+}

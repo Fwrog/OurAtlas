@@ -1,0 +1,140 @@
+.compare {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+/* 照片四周留一圈卡纸白，不旋转 */
+.frame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 520px;
+  border: 8px solid var(--card);
+  border-radius: var(--radius-paper);
+  background: var(--rice-deep);
+  box-shadow: var(--shadow-card);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: ew-resize;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.badge {
+  position: absolute;
+  top: var(--space-2);
+  z-index: 1;
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  color: var(--ink);
+  font-size: var(--ui-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  pointer-events: none;
+}
+
+.badge[data-side='then'] {
+  left: var(--space-2);
+}
+
+.badge[data-side='now'] {
+  right: var(--space-2);
+}
+
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px rgb(31 42 58 / 0.18);
+}
+
+/* 拖手：比看起来的大，手指好按 */
+.handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: ew-resize;
+}
+
+.handle::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: var(--shadow-card);
+}
+
+.handle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border-inline: 2px solid var(--card);
+}
+
+.handle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.caption {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  max-width: 520px;
+}
+
+.side {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.side[data-side='now'] {
+  text-align: right;
+}
+
+.sideLabel,
+.when {
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: var(--ui-xs);
+}
+
+.pick {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pickLabel {
+  flex: none;
+  align-self: center;
+  min-width: 2.5em;
+  color: var(--ink-soft);
+  font-size: var(--ui-sm);
+}

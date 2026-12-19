@@ -1,0 +1,283 @@
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  overflow-wrap: anywhere;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1-5);
+  min-width: 0;
+}
+
+.label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--ink-soft);
+  font-size: var(--ui-sm);
+  line-height: 1.5;
+}
+
+.optional {
+  color: var(--ink-faint);
+  font-size: var(--ui-xs);
+}
+
+.hint {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: var(--ui-sm);
+  line-height: 1.6;
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--ui-sm);
+  line-height: 1.6;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ───────── 它在哪里 ───────── */
+
+.where {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: var(--hand-subtitle);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.lookup {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.lookupRow {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.lookupRow > button {
+  flex: none;
+}
+
+.results {
+  display: grid;
+  max-height: 220px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border: 1px solid var(--blue-line);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+}
+
+.results li + li .result {
+  border-top: 1px solid var(--rule);
+}
+
+.result {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  color: var(--ink);
+  font-size: var(--ui-sm);
+  line-height: 1.5;
+  text-align: left;
+}
+
+.result:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .result:hover {
+    background: var(--hover-wash);
+  }
+}
+
+.result:active {
+  background: var(--press-wash);
+}
+
+.resultIcon {
+  color: var(--blue);
+}
+
+.resultKind {
+  color: var(--ink-faint);
+  font-size: var(--ui-xs);
+  white-space: nowrap;
+}
+
+.map {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  border: 1px solid var(--blue-line);
+  border-radius: var(--radius-paper);
+  background: var(--sea);
+  --map-controls-bottom: 28px;
+}
+
+@media (max-width: 767px) {
+  .map {
+    height: 220px;
+  }
+}
+
+.mapLoading {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--ink-soft);
+}
+
+/* 手机上地图锁着时盖在上面：手指划过滚动的是信纸，点一下才开始在地图上操作 */
+.mapLock {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  background: transparent;
+  touch-action: pan-y;
+}
+
+.mapLock:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.mapLockLabel {
+  padding: var(--space-1-5) var(--space-3);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  font-size: var(--ui-sm);
+}
+
+.mapDone {
+  position: absolute;
+  z-index: 2;
+  top: var(--space-2);
+  left: var(--space-2);
+}
+
+.pinRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.pinNote {
+  flex: 1 1 14em;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--ui-sm);
+  line-height: 1.6;
+}
+
+.locate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.manual {
+  border-top: 1px dashed var(--rule);
+  padding-top: var(--space-2);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--blue);
+  font-size: var(--ui-sm);
+  cursor: pointer;
+}
+
+.summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+}
+
+/* ───────── 别的叫法 ───────── */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: var(--space-2);
+  border: 1px solid var(--blue-line);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: 1.4;
+}
+
+.tagRemove {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--ink-soft);
+}
+
+.tagRemove:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -4px;
+}
+
+@media (hover: hover) {
+  .tagRemove:hover {
+    color: var(--ink);
+  }
+}

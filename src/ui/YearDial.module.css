@@ -1,0 +1,176 @@
+/*
+ * 邮戳日期轮：一条横向的年份带，中间固定一个酒红圆窗，像邮戳上转动的日期轮。
+ * 上下两道细线是邮戳的双线框；两端渐隐，提示还能拨。
+ */
+.dial {
+  --dial-h: 56px;
+  --dial-item: 64px;
+  --dial-window: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.compact {
+  --dial-h: 44px;
+  --dial-item: 56px;
+  --dial-window: 38px;
+}
+
+.frame {
+  position: relative;
+  height: var(--dial-h);
+  background: var(--card);
+  border-radius: var(--radius-paper);
+  /* 双线框：外线实、内线淡 */
+  box-shadow:
+    inset 0 1px 0 0 var(--wine),
+    inset 0 -1px 0 0 var(--wine),
+    inset 0 4px 0 -2px var(--wine-wash),
+    inset 0 -4px 0 -2px var(--wine-wash);
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  /* 两头留出半个窗宽，第一项和最后一项也能停在正中 */
+  padding-inline: calc(50% - var(--dial-item) / 2);
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  flex: 0 0 var(--dial-item);
+  height: 100%;
+  display: grid;
+  place-items: center;
+  scroll-snap-align: center;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: var(--font-hand);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-radius: var(--radius-paper);
+  transition: color var(--dur-fade) var(--ease-paper);
+}
+
+.compact .item {
+  font-size: 15px;
+}
+
+.item.checked {
+  color: var(--wine);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .item:not(.checked):hover {
+    color: var(--ink);
+  }
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -4px;
+}
+
+/* 支持 :has 时，焦点画在圆窗上：键盘切换时焦点总在正中那一项 */
+@supports selector(:has(*)) {
+  .item:focus-visible {
+    outline: none;
+  }
+
+  .track:has(.item:focus-visible) + .window {
+    box-shadow:
+      0 0 0 2px var(--card),
+      0 0 0 4px var(--focus);
+  }
+}
+
+.window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--dial-window);
+  height: var(--dial-window);
+  translate: -50% -50%;
+  border: 1.5px solid var(--wine);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ── 月份尺 ─────────────────────────────────────────── */
+.ruler {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ruler::-webkit-scrollbar {
+  display: none;
+}
+
+.month {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 36px;
+  height: 40px;
+  padding: 0 6px 8px;
+  border: 0;
+  background: none;
+  font-family: var(--font-hand);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-radius: var(--radius-paper);
+}
+
+/* 有回忆的月份：下面一个酒红小点 */
+.month.has::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 4px;
+  height: 4px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--wine);
+}
+
+.month.checked {
+  color: var(--wine);
+  font-weight: 700;
+  background: var(--wine-wash);
+}
+
+@media (hover: hover) {
+  .month:not(.checked):hover {
+    background: var(--hover-wash);
+    color: var(--ink);
+  }
+}
+
+@media (pointer: coarse) {
+  .month {
+    min-width: 44px;
+    height: 44px;
+  }
+}

@@ -1,0 +1,276 @@
+/*
+ * OurAtlas 设计变量。
+ *
+ * 设计方向见 docs/ARCHITECTURE.md 第 9 节：蓝黑墨水写在米白信笺上。米白是纸，低饱和蓝撑起结构
+ * （海、线、航空条纹、次要文字），酒红只出现在邮戳和每屏唯一的主操作上。只有浅色主题。
+ *
+ * 文字与背景的每一对组合都写了对比度（WCAG 2.x），由 src/ui/tokens.test.ts 逐对校验：
+ * 正文 ≥ 4.5:1，图形与控件边界 ≥ 3:1。改色时先改测试里的组合，再改这里。
+ *
+ * 断点（CSS 的媒体查询不能用变量，各处直接写数值；JS 里用 src/ui/useMediaQuery.ts 的常量）：
+ *   < 768px      手机：底栏五格，抽屉从底部升起
+ *   768–1099px   平板：顶栏 + 左侧 400px 信纸抽屉
+ *   ≥ 1100px     桌面
+ *   横屏且高度 < 500px：抽屉改到右侧
+ *
+ * 新组件只用「色板」与「语义」两节里的名字；「旧名」一节是给现有页面的别名，指向新色板。
+ */
+
+:root {
+  /* ── 色板 ─────────────────────────────────────────────── */
+  --rice: #f3eee4; /* 米白：页面（桌面）、纸面地图的陆地 */
+  --card: #fcfaf5; /* 卡纸白：明信片、信纸、抽屉、邮票白边、照片四周的留白 */
+  --rice-deep: #ede6d8; /* 集邮册内页：插票条页面、照片解密前的占位、分段切换的槽 */
+  --sea: #dce4ea; /* 低饱和蓝（浅）：地图的海、信封衬里 */
+  --blue: #3b5878; /* 低饱和蓝（墨）：链接、航空条纹、日期轮里没选中的年份。卡纸白 7.1，米白 6.4 */
+  --blue-line: #5e7791; /* 雾蓝线：要被看清的线与图形。卡纸白 4.4，米白 4.0，海 3.6（不作正文） */
+  --rule: rgb(94 119 145 / 0.22); /* 信纸横线：纯装饰，永远不能是控件唯一的边界 */
+
+  --ink: #1f2a3a; /* 墨：正文、标题、图标。卡纸白 13.9，米白 12.5 */
+  --ink-soft: #4a5568; /* 次要墨。卡纸白 7.2，米白 6.5，海 5.9，集邮册 6.1 */
+  --ink-faint: #5f6b7c; /* 淡墨。卡纸白 5.2，米白 4.7；海、集邮册、酒红浅底上不达标，禁止使用 */
+
+  --wine: #7e2436; /* 酒红：邮戳、每屏唯一的主操作。米白 8.3，卡纸白 9.2 */
+  --wine-press: #661c2b; /* 主操作悬停与按下 */
+  --wine-approx: #a65c68; /* 「大约」的浅墨（实色，代替透明度）。作图形 ≥ 3:1 */
+  --wine-wash: #f2e2e0; /* 酒红浅底：选中态、季节与「大约」chip、纪念戳的波纹带 */
+
+  --person-a: #284a72; /* 第一个人的蓝黑墨水。卡纸白 8.7 */
+  --person-b: #6b4430; /* 第二个人的乌贼墨。卡纸白 8.1。两支墨水亮度接近，必须同时用署名与段首笔画区分 */
+
+  --darkroom: #18202b; /* 暗房：照片查看器的背景（深墨蓝，不用纯黑） */
+  --darkroom-text: #ece6da; /* 暗房里的说明文字 13.2 */
+  --darkroom-soft: #a9b3c0; /* 暗房里的地点与日期 7.7 */
+  --wine-on-dark: #e3a6af; /* 暗房里的邮戳墨色 8.1 */
+  --wine-approx-on-dark: #bf8590; /* 暗房里「大约」的戳印 5.4 */
+  --focus-on-dark: #a9c7e6; /* 暗房里的焦点环与链接 9.4 */
+
+  --focus: #2f5c8a; /* 键盘焦点环。米白 6.0，卡纸白 6.7，海 5.4 */
+  --danger: #9b2c1a; /* 铁锈红：只用在删除确认里。卡纸白 7.3，白字 7.6 */
+
+  /* ── 语义 ─────────────────────────────────────────────── */
+  --on-wine: var(--card); /* 酒红上的字 9.2 */
+  --on-blue: var(--card); /* 低饱和蓝上的字 7.1 */
+  --wine-faint: rgb(126 36 54 / 0.08);
+  --danger-press: #84240f;
+  --danger-wash: #f7e4dc; /* 其上的 --danger 6.2 */
+  --ink-disabled: #8b94a1; /* 只用于停用状态，不要求达标 */
+  --hover-wash: rgb(31 42 58 / 0.06);
+  --press-wash: rgb(31 42 58 / 0.11);
+  --line-soft: rgb(94 119 145 / 0.3); /* 顶栏、底栏的分界（装饰） */
+
+  /* 航空条纹：信封外框、口令页与随手记信纸上沿的 4px 条 */
+  --airmail-stripe: repeating-linear-gradient(
+    135deg,
+    var(--wine) 0 18px,
+    transparent 18px 27px,
+    var(--blue) 27px 45px,
+    transparent 45px 54px
+  );
+  /* 纸纹：不发网络请求的内联噪点。透明度不超过 .3，也不铺在照片上。 */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .16 0 0 0 0 .23 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --paper-grain-opacity: 0.22;
+  /* 波纹戳：当前导航项、当前标签下面的那道小波纹（用作 mask-image，颜色由 background 决定） */
+  --wave-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 8'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M.6 1.6q1.7-1.4 3.4 0t3.4 0 3.4 0 3.4 0 3.4 0 3.4 0 3.4 0 3.4 0'/%3E%3Cpath d='M.6 4q1.7-1.4 3.4 0t3.4 0 3.4 0 3.4 0 3.4 0 3.4 0 3.4 0 3.4 0'/%3E%3Cpath d='M.6 6.4q1.7-1.4 3.4 0t3.4 0 3.4 0 3.4 0 3.4 0 3.4 0 3.4 0 3.4 0'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* ── 字体：只有两种 ───────────────────────────────────── */
+  /* 文楷：两个人写的字、标题、地点称呼、空状态的邀请、年份大字 */
+  --font-hand: 'LXGW WenKai', 'Kaiti SC', 'STKaiti', 'KaiTi', 'PingFang SC', 'Microsoft YaHei UI', serif;
+  /* 系统无衬线：按钮、导航、控件、元信息、邮戳数字 */
+  --font-ui: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', system-ui, sans-serif;
+
+  /* 文楷字号阶梯（约 1.2 倍） */
+  --hand-caption: 0.9375rem; /* 15：照片说明、摘录、地点称呼 */
+  --hand-body: 1.0625rem; /* 17（≥768 为 18）：正文 */
+  --hand-subtitle: 1.3125rem; /* 21：小标题、故事卡标题 */
+  --hand-title: 1.5625rem; /* 25：故事标题、空状态的邀请 */
+  --hand-page: 1.875rem; /* 30（≥768 为 36）：页面标题 */
+  --hand-year: 3.5rem; /* 56（≥768 为 72）：年份大字 */
+  --hand-addressee: clamp(34px, 7.6vw, 60px); /* 信封收件人 */
+
+  /* 无衬线字号 */
+  --ui-xs: 0.75rem; /* 12：底栏文字、徽章、「写于……」 */
+  --ui-sm: 0.8125rem; /* 13：元信息 */
+  --ui-base: 0.9375rem; /* 15：控件基准 */
+  --ui-input: 1rem; /* 16：手机上所有输入框，避免 iOS 放大 */
+
+  --leading-caption: 1.7;
+  --leading-hand: 1.85; /* 文楷正文需要更松的行距 */
+  --measure: 34em; /* 文楷段落的行长：约 34 个汉字 */
+
+  /* ── 动效：只动 transform 与 opacity ─────────────────── */
+  --dur-press: 120ms; /* 按压 */
+  --dur-fade: 180ms; /* 淡入淡出、抽屉里换页 */
+  --dur-slide: 320ms; /* 抽屉滑入 */
+  --dur-turn: 420ms; /* 翻面 */
+  --dur-stamp: 480ms; /* 盖戳 */
+  --ease-paper: cubic-bezier(0.22, 0.8, 0.3, 1); /* 纸落下：快起慢停 */
+  --ease-turn: cubic-bezier(0.45, 0, 0.25, 1); /* 翻面 */
+  --ease-stamp: cubic-bezier(0.2, 1.4, 0.4, 1); /* 盖戳：落下后轻微回弹 */
+
+  /* ── 圆角：纸张的角很小 ───────────────────────────────── */
+  --radius-paper: 2px; /* 明信片、信纸、抽屉、按钮、输入框 */
+  --radius-drawer: 10px; /* 手机抽屉的上沿 */
+
+  /* ── 阴影：纸张叠放 ───────────────────────────────────── */
+  --shadow-color: 31 42 58;
+  --shadow-card: 0 1px 1px rgb(var(--shadow-color) / 0.08), 0 10px 20px -12px rgb(var(--shadow-color) / 0.35);
+  --shadow-drawer: 0 2px 4px rgb(var(--shadow-color) / 0.08), 0 24px 56px -12px rgb(var(--shadow-color) / 0.34);
+  --shadow-envelope: 0 1px 2px rgb(var(--shadow-color) / 0.18), 0 30px 50px -28px rgb(var(--shadow-color) / 0.45);
+  --shadow-press: 0 4px 8px -4px rgb(126 36 54 / 0.5); /* 酒红主按钮 */
+  --shadow-seal: 0 6px 14px -6px rgb(126 36 54 / 0.55); /* 底栏中间的「写一段」 */
+  --shadow-stamp: drop-shadow(0 1px 1.5px rgb(var(--shadow-color) / 0.35)); /* filter 值：齿孔 mask 会剪掉 box-shadow */
+
+  /* ── 尺寸 ─────────────────────────────────────────────── */
+  --touch-target: 44px; /* 所有可点目标 ≥ 44×44（最低 40） */
+  --topbar-height: 64px;
+  --bottom-nav-height: 0px; /* 手机底栏的高度（含安全区）；外壳在显示底栏时设置，抽屉据此让位 */
+  --sheet-width: 440px;
+  --sheet-width-wide: 560px;
+  --sheet-width-timeline: min(960px, 100vw - 200px);
+  --content-width: 720px;
+
+  /* ── 旧名：现有页面在用，指向新色板 ───────────────────── */
+  --paper-sea: var(--sea);
+  --paper-land: var(--card);
+  --stamp: var(--wine);
+  --mist: var(--blue-line);
+  --wish: var(--blue-line); /* 心愿黄退役：心愿改用低饱和蓝虚线 */
+
+  --text: var(--ink);
+  --text-secondary: var(--ink-soft);
+  --text-tertiary: var(--ink-faint);
+  --text-disabled: var(--ink-disabled);
+  --text-on-stamp: var(--on-wine);
+  --text-on-ink: var(--card);
+  --text-link: var(--blue);
+
+  --stamp-hover: var(--wine-press);
+  --stamp-active: #561724;
+  --stamp-soft: var(--wine-wash);
+  --stamp-faint: var(--wine-faint);
+  --stamp-ink-light: var(--wine-approx);
+
+  --wish-ink: var(--blue);
+  --wish-soft: var(--sea);
+  --wish-faint: rgb(94 119 145 / 0.12);
+
+  --danger-hover: var(--danger-press);
+  --danger-soft: var(--danger-wash);
+  --success: #2e6b4f; /* 卡纸白 6.0 */
+  --success-soft: #e1eee6;
+
+  --surface-page: var(--rice);
+  --surface: var(--card);
+  --surface-raised: var(--card);
+  --surface-sunken: var(--rice-deep);
+  --surface-hover: var(--hover-wash);
+  --surface-active: var(--press-wash);
+  --surface-selected: var(--wine-wash);
+  --surface-sea-deep: #ccd7e0;
+  --scrim: rgb(31 42 58 / 0.38);
+  --scrim-strong: rgb(24 32 43 / 0.92);
+
+  --line: rgb(94 119 145 / 0.32);
+  --line-strong: rgb(94 119 145 / 0.62);
+  --border-control: var(--blue-line); /* 卡纸白 4.4，米白 4.0（≥ 3:1） */
+  --border-control-hover: var(--ink-soft);
+  --line-ink: rgb(31 42 58 / 0.88);
+
+  --focus-ring-color: var(--focus);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring: 0 0 0 var(--focus-ring-offset) var(--card),
+    0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--focus);
+
+  /* 旧的字号阶梯（界面字以 15px 为基准） */
+  --text-2xs: 0.6875rem; /* 11 */
+  --text-xs: 0.75rem; /* 12 */
+  --text-sm: 0.8125rem; /* 13 */
+  --text-base: 0.9375rem; /* 15 */
+  --text-md: 1.0625rem; /* 17 */
+  --text-lg: 1.25rem; /* 20 */
+  --text-xl: 1.5rem; /* 24 */
+  --text-2xl: 1.875rem; /* 30 */
+  --text-3xl: 2.375rem; /* 38 */
+
+  --leading-tight: 1.25;
+  --leading-snug: 1.45;
+  --leading-normal: 1.6;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* 间距阶梯（4 的倍数） */
+  --space-0: 0;
+  --space-px: 1px;
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-xs: var(--radius-paper);
+  --radius-sm: var(--radius-paper);
+  --radius-md: var(--radius-paper);
+  --radius-lg: var(--radius-drawer);
+  --radius-full: 999px;
+
+  --shadow-sheet: 0 0 0 1px rgb(var(--shadow-color) / 0.05), 0 1px 1px rgb(var(--shadow-color) / 0.06),
+    0 3px 8px -2px rgb(var(--shadow-color) / 0.1);
+  --shadow-raised: 0 0 0 1px rgb(var(--shadow-color) / 0.05), 0 2px 4px rgb(var(--shadow-color) / 0.07),
+    0 12px 28px -8px rgb(var(--shadow-color) / 0.24);
+  --shadow-overlay: var(--shadow-drawer);
+  --shadow-inset: inset 0 1px 2px rgb(var(--shadow-color) / 0.08);
+
+  --duration-fast: var(--dur-press);
+  --duration-normal: var(--dur-fade);
+  --duration-slow: var(--dur-slide);
+  --ease-out: var(--ease-paper);
+  --ease-in-out: var(--ease-turn);
+
+  --control-height-sm: 32px;
+  --control-height: 40px;
+  --control-height-lg: 48px;
+
+  /* ── 层级 ─────────────────────────────────────────────── */
+  --z-base: 0;
+  --z-map-ui: 10;
+  --z-sheet: 20;
+  --z-topbar: 30; /* 顶栏与手机底栏：压在抽屉上面 */
+  --z-overlay: 40; /* 遮罩 */
+  --z-viewer: 45; /* 暗房：在对话框和菜单下面，暗房里打开的「…」菜单和修改说明的信纸浮层才能盖在上面 */
+  --z-dialog: 50;
+  --z-menu: 60;
+  --z-toast: 80;
+
+  /* ── 安全区（刘海、底部横条） ─────────────────────────── */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --hand-body: 1.125rem; /* 18 */
+    --hand-page: 2.25rem; /* 36 */
+    --hand-year: 4.5rem; /* 72 */
+  }
+}
+
+/* 平板：信纸抽屉窄一点，右边多露出地图 */
+@media (min-width: 768px) and (max-width: 1099px) {
+  :root {
+    --sheet-width: 400px;
+    --sheet-width-wide: min(560px, 100vw - 160px);
+  }
+}

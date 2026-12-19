@@ -1,0 +1,168 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-press) var(--ease-paper),
+    border-color var(--dur-press) var(--ease-paper),
+    color var(--dur-press) var(--ease-paper),
+    transform var(--dur-press) var(--ease-paper);
+}
+
+.button:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button[aria-disabled='true'] {
+  cursor: progress;
+}
+
+/* 可点区域：小号补到 40px，触屏上都补到 44px */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.sm {
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+}
+
+.sm::before {
+  inset: -4px;
+}
+
+@media (pointer: coarse) {
+  .md::before {
+    inset: -2px;
+  }
+
+  .sm::before {
+    inset: -6px;
+  }
+}
+
+.lg {
+  width: var(--control-height-lg);
+  height: var(--control-height-lg);
+}
+
+.ghost:not(:disabled):active,
+.ghost.pressed {
+  background: var(--press-wash);
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .ghost:not(:disabled):hover {
+    background: var(--hover-wash);
+    color: var(--ink);
+  }
+}
+
+.secondary {
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  border-color: var(--blue-line);
+  color: var(--ink);
+}
+
+.secondary:not(:disabled):active,
+.secondary.pressed {
+  background: var(--rice-deep);
+}
+
+@media (hover: hover) {
+  .secondary:not(:disabled):hover {
+    border-color: var(--ink-soft);
+  }
+}
+
+.primary {
+  border-radius: var(--radius-paper);
+  background: var(--wine);
+  color: var(--on-wine);
+}
+
+.primary:not(:disabled):active {
+  background: var(--wine-press);
+}
+
+@media (hover: hover) {
+  .primary:not(:disabled):hover {
+    background: var(--wine-press);
+  }
+}
+
+.danger {
+  color: var(--danger);
+}
+
+.danger:not(:disabled):active {
+  background: var(--danger-wash);
+}
+
+@media (hover: hover) {
+  .danger:not(:disabled):hover {
+    background: var(--danger-wash);
+  }
+}
+
+/* 暗房里 */
+.onDark {
+  color: var(--darkroom-text);
+  background: rgb(24 32 43 / 0.55);
+}
+
+.onDark:not(:disabled):active,
+.onDark.pressed {
+  background: rgb(236 230 218 / 0.24);
+}
+
+@media (hover: hover) {
+  .onDark:not(:disabled):hover {
+    background: rgb(236 230 218 / 0.16);
+  }
+}
+
+.onDark:focus-visible {
+  outline-color: var(--focus-on-dark);
+}
+
+/* 压在地图上的卡纸圆钮 */
+.paper {
+  width: var(--touch-target);
+  height: var(--touch-target);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+}
+
+.paper.sm {
+  width: var(--control-height);
+  height: var(--control-height);
+}
+
+.paper:not(:disabled):active,
+.paper.pressed {
+  background: var(--rice-deep);
+}

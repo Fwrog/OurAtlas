@@ -1,0 +1,320 @@
+/* 相册与照片墙：上面一排相册明信片，下面是按年月排开的照片墙。照片之间留卡纸白。 */
+
+.page {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+  padding-bottom: var(--space-8);
+}
+
+.page > * {
+  min-width: 0;
+}
+
+.heading {
+  margin: 0;
+  font: 700 var(--hand-subtitle) / 1.3 var(--font-hand);
+}
+
+.say {
+  margin: 0;
+  font: var(--ui-sm) / 1.6 var(--font-ui);
+  color: var(--ink-soft);
+}
+
+.error {
+  margin: 0;
+  font: var(--ui-sm) / 1.6 var(--font-ui);
+  color: var(--danger);
+}
+
+/* ── 相册明信片 ───────────────────────────────────────────── */
+
+.shelf {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0 calc(var(--space-4) * -1);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.shelf > li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.album {
+  display: grid;
+  gap: var(--space-1);
+  width: 148px;
+  padding: 6px 6px var(--space-3);
+  background: var(--card);
+  border-radius: var(--radius-paper);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  text-decoration: none;
+  rotate: var(--tilt, 0deg);
+}
+
+.album:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.albumPhoto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--rice-deep);
+  font: var(--hand-title) / 1 var(--font-hand);
+  color: var(--ink-soft);
+}
+
+.albumName {
+  overflow: hidden;
+  font: 700 var(--hand-caption) / 1.5 var(--font-hand);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.albumCount {
+  font: var(--ui-xs) / 1.4 var(--font-ui);
+  color: var(--ink-soft);
+}
+
+.newAlbum {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-1);
+  width: 148px;
+  height: 100%;
+  min-height: 150px;
+  padding: var(--space-3);
+  border: 1.5px dashed var(--blue-line);
+  border-radius: var(--radius-paper);
+  color: var(--blue);
+  font: var(--hand-caption) / 1.5 var(--font-hand);
+  text-align: center;
+}
+
+.newAlbum:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .newAlbum:hover {
+    background: var(--hover-wash);
+  }
+}
+
+.newLetter {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+/* ── 照片墙 ───────────────────────────────────────────────── */
+
+.wall {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.dial {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 calc(var(--space-4) * -1);
+  padding: var(--space-1) var(--space-4);
+  background: var(--card);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.groupHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  scroll-margin-top: 72px;
+}
+
+.groupTitle {
+  margin: 0;
+  font: 700 var(--hand-body) / 1.4 var(--font-hand);
+}
+
+.slice {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+
+.slice + .slice {
+  margin-top: var(--space-2);
+}
+
+.more {
+  justify-self: center;
+}
+
+/* 选择：按钮填满拼贴的格子，选中时压一枚带勾的小圆章（不只靠颜色）。 */
+.pick {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--rice-deep);
+  cursor: pointer;
+}
+
+.pick:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.pick[aria-pressed='true'] > :first-child,
+.pick[aria-disabled='true'] > :first-child {
+  opacity: 0.72;
+}
+
+.pick[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 3px var(--wine);
+  pointer-events: none;
+}
+
+.pick[aria-disabled='true'] {
+  cursor: default;
+}
+
+.badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--wine);
+  color: var(--on-wine);
+  box-shadow: 0 0 0 2px var(--card);
+}
+
+.badge[data-kind='kept'] {
+  width: auto;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  color: var(--ink-soft);
+  font: var(--ui-xs) / 22px var(--font-ui);
+}
+
+.play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(24 32 43 / 0.55);
+  color: var(--darkroom-text);
+}
+
+/* 选择时贴在底部的一条：已选几张、放弃、确认。让开手机底栏与安全区。 */
+.bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2) var(--space-3);
+  margin: 0 calc(var(--space-4) * -1);
+  padding: var(--space-2) var(--space-4) calc(var(--space-2) + var(--safe-bottom));
+  background: var(--card);
+  border-top: 1px solid var(--line-soft);
+}
+
+.barCount {
+  margin: 0 auto 0 0;
+  font: var(--ui-sm) / 1.5 var(--font-ui);
+  color: var(--ink-soft);
+}
+
+/* ── 一本相册 ─────────────────────────────────────────────── */
+
+.note {
+  margin: 0;
+  font: var(--hand-body) / var(--leading-hand) var(--font-hand);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  font: var(--ui-sm) / 1.5 var(--font-ui);
+  color: var(--ink-soft);
+}
+
+/* ── 暗房里的说明 ─────────────────────────────────────────── */
+
+.caption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+  --postmark-ink: var(--wine-on-dark);
+  --postmark-approx-ink: var(--wine-approx-on-dark);
+}
+
+.captionText {
+  margin: 0;
+  font: var(--hand-body) / 1.6 var(--font-hand);
+  color: var(--darkroom-text);
+}
+
+.captionMeta {
+  margin: 0;
+  font: var(--hand-caption) / 1.6 var(--font-hand);
+  color: var(--darkroom-soft);
+}
+
+.storyLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--focus-on-dark);
+  font: var(--ui-sm) / 1.5 var(--font-ui);
+  text-decoration: underline;
+}
+
+.storyLink:focus-visible {
+  outline: 2px solid var(--focus-on-dark);
+  outline-offset: 2px;
+}

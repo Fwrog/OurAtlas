@@ -1,0 +1,33 @@
+.desk {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 24px;
+  padding: max(24px, var(--safe-top)) max(16px, var(--safe-right)) max(32px, var(--safe-bottom)) max(16px, var(--safe-left));
+  background-color: var(--rice);
+}
+
+.world {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+/* 纸纹：只铺在桌面上，不铺在照片上 */
+.desk::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper-grain);
+  opacity: var(--paper-grain-opacity);
+  pointer-events: none;
+}

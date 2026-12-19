@@ -1,0 +1,103 @@
+/*
+ * 集邮册插条：邮票（z 0）的下半截被半透明的插条（z 1）压住。
+ * 插条按邮票的位置画（行内上边距 + 邮票高的 38%），名字和日期在插条下面，不会被盖住。
+ */
+.book {
+  --stamp-w: 96px;
+  --stamp-h: 118px;
+  --row-top: 22px;
+  /*
+   * 宽度只听外面的：排好的邮票不能反过来把集邮册（连同外层 auto 列的 grid）撑宽。
+   * 不然量到的是撑宽后的宽度，「一排几枚」永远算得放得下，多出的那枚被抽屉边裁掉。
+   */
+  contain: inline-size;
+  background: var(--rice-deep);
+  padding: 4px 0 8px;
+}
+
+@media (max-width: 767px) {
+  .book {
+    --stamp-w: 84px;
+    --stamp-h: 104px;
+  }
+}
+
+.row {
+  position: relative;
+}
+
+.row + .row {
+  border-top: 1px solid rgb(94 119 145 / 0.12);
+}
+
+.row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--row-top) + var(--stamp-h) * 0.38);
+  height: calc(var(--stamp-h) * 0.62);
+  z-index: 1;
+  background: linear-gradient(rgb(252 250 245 / 0.66), rgb(252 250 245 / 0.42));
+  border-top: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow:
+    0 -1px 0 rgb(94 119 145 / 0.28),
+    0 3px 4px -3px rgb(31 42 58 / 0.2);
+  pointer-events: none;
+}
+
+.track {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: var(--row-top) 16px 20px;
+  list-style: none;
+  /* 放不下时横向滚动（手机、窄抽屉、或 scroll 布局） */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slot {
+  flex: 0 0 auto;
+  width: max(var(--stamp-w), 112px);
+  scroll-snap-align: start;
+}
+
+.stamp {
+  position: relative;
+  z-index: 0;
+  width: var(--stamp-w);
+  height: var(--stamp-h);
+}
+
+/* 名字和日期压在插条下面一层之上，读起来不隔着一层纸 */
+.label {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 12px;
+}
+
+.caption {
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* 这个底上 --ink-faint 不达标，日期用 --ink-soft */
+.date {
+  font-size: var(--ui-xs);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}

@@ -1,0 +1,252 @@
+/* 设置：几张白话信纸。说明用无衬线，标题和两个人的称呼用文楷。 */
+
+.page {
+  display: grid;
+  gap: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+
+.letter {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.letter > * {
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font: 700 var(--hand-subtitle) / 1.3 var(--font-hand);
+}
+
+.say {
+  margin: 0;
+  font: var(--ui-base) / 1.7 var(--font-ui);
+  color: var(--ink-soft);
+}
+
+.say strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.small {
+  margin: 0;
+  font: var(--ui-sm) / 1.6 var(--font-ui);
+  color: var(--ink-soft);
+}
+
+.error {
+  margin: 0;
+  font: var(--ui-sm) / 1.6 var(--font-ui);
+  color: var(--danger);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.fieldset {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── 我们 ─────────────────────────────────────────────────── */
+
+.people {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.person {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.inks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.ink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-paper);
+  font: var(--hand-caption) / 1 var(--font-hand);
+}
+
+.ink::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+.ink[aria-checked='true'] {
+  border-color: var(--swatch);
+  background: var(--hover-wash);
+}
+
+.ink:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .ink:hover {
+    background: var(--hover-wash);
+  }
+}
+
+.sample {
+  margin: 0;
+  font: var(--hand-body) / 1.6 var(--font-hand);
+}
+
+/* ── 保存到哪里 ───────────────────────────────────────────── */
+
+.status {
+  margin: 0;
+  font: 700 var(--hand-subtitle) / 1.4 var(--font-hand);
+}
+
+.status[data-tone='error'] {
+  color: var(--wine);
+}
+
+.choices {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding: var(--space-2);
+  border-radius: var(--radius-paper);
+  cursor: pointer;
+}
+
+.choice > span {
+  display: grid;
+  gap: 2px;
+}
+
+.choice input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--blue);
+}
+
+.choice input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.choice:has(input:checked) {
+  background: var(--hover-wash);
+}
+
+@media (hover: hover) {
+  .choice:hover {
+    background: var(--hover-wash);
+  }
+}
+
+.choiceLabel {
+  font: 500 var(--ui-base) / 1.5 var(--font-ui);
+  color: var(--ink);
+}
+
+/* ── 高级 ─────────────────────────────────────────────────── */
+
+.advanced > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  cursor: pointer;
+  font: 700 var(--hand-subtitle) / 1.3 var(--font-hand);
+}
+
+.advanced > summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.advanced[open] > summary {
+  margin-bottom: var(--space-3);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  font: var(--ui-sm) / 1.6 var(--font-ui);
+}
+
+.facts dt {
+  color: var(--ink-soft);
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.disclosure > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  cursor: pointer;
+  font: 500 var(--ui-base) / 1.5 var(--font-ui);
+  color: var(--blue);
+}
+
+.disclosure > summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.disclosure[open] > summary {
+  margin-bottom: var(--space-2);
+}

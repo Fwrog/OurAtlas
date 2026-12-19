@@ -1,0 +1,89 @@
+/* 两个人的字：同一种字体，不同墨色（--ink-author 由组件按作者设置） */
+.voice {
+  position: relative;
+  margin: 0;
+  padding-left: 14px;
+  color: var(--ink-author, var(--ink));
+  overflow-wrap: anywhere;
+}
+
+/* 段首一道 2×16 的竖笔画：和署名一起区分是谁写的，不只靠颜色 */
+.voice::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc((1em * var(--leading-hand) - 16px) / 2);
+  width: 2px;
+  height: 16px;
+  border-radius: 1px;
+  background: var(--ink-author, var(--ink));
+  font-size: var(--hand-body);
+}
+
+.text {
+  max-width: var(--measure);
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  line-height: var(--leading-hand);
+  white-space: pre-wrap;
+}
+
+@media (min-width: 768px) {
+  .text {
+    text-align: justify;
+  }
+}
+
+.editing {
+  padding-left: 14px;
+}
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin-top: var(--space-2);
+  text-align: right;
+}
+
+.name {
+  color: var(--ink-author, var(--ink));
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: 1.4;
+}
+
+.when {
+  color: var(--ink-faint);
+  font-family: var(--font-ui);
+  font-size: var(--ui-xs);
+  line-height: 1.4;
+}
+
+.badge {
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  font-weight: 700;
+}
+
+/* 对方还没写：两道淡横线，一句平实的话 */
+.awaiting {
+  --line-h: calc(var(--hand-body) * var(--leading-hand));
+  position: relative;
+  padding-left: 14px;
+}
+
+.awaitingLines {
+  display: block;
+  height: calc(var(--line-h) * 2);
+  background-image: linear-gradient(transparent calc(var(--line-h) - 1px), var(--rule) 0);
+  background-size: 100% var(--line-h);
+}
+
+.awaitingText {
+  margin-top: var(--space-1);
+  color: var(--ink-faint);
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+}

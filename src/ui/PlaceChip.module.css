@@ -1,0 +1,81 @@
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 3px 10px 3px 8px;
+  border: 1px solid var(--blue-line);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: 1.35;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+/* 可点的签：可点区域补到 44px */
+a.chip::before,
+button.chip::before {
+  content: '';
+  position: absolute;
+  inset: -6px -2px;
+}
+
+.md {
+  font-size: 1.0625rem;
+}
+
+.sm {
+  min-height: 26px;
+  padding: 1px 8px 1px 6px;
+  gap: 5px;
+}
+
+/* 穿线孔 */
+.eyelet {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--blue-line);
+  border-radius: 50%;
+  background: var(--rice);
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.missing {
+  border-style: dashed;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.missing .eyelet {
+  background: transparent;
+}
+
+a.chip,
+button.chip {
+  cursor: pointer;
+  transition: border-color var(--dur-press) var(--ease-paper);
+}
+
+@media (hover: hover) {
+  a.chip:hover,
+  button.chip:hover {
+    border-color: var(--ink-soft);
+  }
+}
+
+a.chip:active,
+button.chip:active {
+  background: var(--rice-deep);
+}

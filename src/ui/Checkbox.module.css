@@ -1,0 +1,87 @@
+.checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: 9px 0;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.disabled {
+  cursor: not-allowed;
+  color: var(--text-disabled);
+}
+
+.boxWrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.input {
+  position: absolute;
+  inset: -9px;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--blue-line);
+  border-radius: var(--radius-paper);
+  background: var(--surface-raised);
+  color: transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .checkbox:hover .input:not(:disabled) + .box {
+    border-color: var(--border-control-hover);
+  }
+}
+
+.input:checked + .box {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--card);
+}
+
+.input:focus-visible + .box {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.input:disabled + .box {
+  opacity: 0.5;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+  padding-top: 1px;
+  line-height: var(--leading-snug);
+}
+
+.label {
+  font-size: var(--text-base);
+}
+
+.description {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}

@@ -1,0 +1,9 @@
+/*
+ * 霞鹜文楷，随站点自托管：包里的样式表按字符子集分成 97 片（unicode-range），
+ * 浏览器只下载页面上真正用到的那几片，不请求任何第三方字体服务。
+ * 两份样式表里都已写明 font-display: swap —— 字体到达之前先用系统楷体或无衬线显示。
+ *
+ * 只引入两个字重：Regular（正文、称呼）与 Bold（标题）。不引入 Light 与等宽版本。
+ */
+@import 'lxgw-wenkai-webfont/lxgwwenkai-regular.css';
+@import 'lxgw-wenkai-webfont/lxgwwenkai-bold.css';

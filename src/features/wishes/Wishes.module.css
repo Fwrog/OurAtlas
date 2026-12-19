@@ -1,0 +1,259 @@
+/* /wishes 心愿 */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  overflow-wrap: anywhere;
+}
+
+/* 「许一个心愿」：一个还空着的虚线邮票位 */
+.add {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--touch-target);
+  padding: var(--space-2) 0;
+  color: var(--blue);
+  text-align: left;
+}
+
+.add:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.addSlot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 68px;
+  border: 1.5px dashed var(--blue-line);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+}
+
+.addText {
+  font-family: var(--font-hand);
+  font-size: var(--hand-subtitle);
+  line-height: 1.3;
+}
+
+@media (hover: hover) {
+  .add:hover .addSlot {
+    background: var(--hover-wash);
+  }
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--rule);
+  scroll-margin-block: var(--space-12);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-4);
+}
+
+/* 邮票：96×118（手机 84×104），留出邮戳压出去的那一截 */
+.stamp {
+  position: relative;
+  width: 96px;
+  height: 118px;
+  margin: 6px 10px 0 0;
+}
+
+@media (max-width: 767px) {
+  .stamp {
+    width: 84px;
+    height: 104px;
+  }
+}
+
+/* 刚刚盖上戳：邮票轻轻落下一次 */
+.stamp[data-stamped] {
+  animation: stamp-down var(--dur-stamp) var(--ease-stamp);
+}
+
+@keyframes stamp-down {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp[data-stamped] {
+    animation: none;
+  }
+}
+
+.body {
+  display: grid;
+  gap: var(--space-1-5);
+  min-width: 0;
+}
+
+.side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: 1.5;
+}
+
+.sideWhen {
+  color: var(--ink-faint);
+  font-family: var(--font-ui);
+  font-size: var(--ui-xs);
+}
+
+.title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: var(--hand-subtitle);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.meta {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--ui-sm);
+  line-height: 1.6;
+}
+
+.when {
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  color: var(--ink);
+}
+
+.by {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: var(--ui-xs);
+  line-height: 1.6;
+}
+
+.menu {
+  margin-top: -6px;
+}
+
+/* 「后来真的」：压在当时那句话下面，中间一道折痕 */
+.after {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--blue-line);
+}
+
+.later {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.later:has(.laterLink:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.laterPhoto {
+  position: relative;
+  flex: none;
+  width: 72px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--rice-deep);
+}
+
+.laterText {
+  display: grid;
+  align-content: start;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.laterLink {
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.laterLink:focus-visible {
+  outline: none;
+}
+
+/* 整张都能点 */
+.laterLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.laterWhen {
+  color: var(--ink-faint);
+  font-size: var(--ui-xs);
+}
+
+.laterVoice {
+  display: -webkit-box;
+  margin: 2px 0 0;
+  overflow: hidden;
+  color: var(--ink-author, var(--ink));
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.who {
+  font-weight: 700;
+}

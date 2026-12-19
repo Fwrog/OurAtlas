@@ -1,0 +1,93 @@
+.group {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 3px;
+  gap: 2px;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  box-shadow: var(--shadow-inset);
+}
+
+.block {
+  display: flex;
+}
+
+.block .option {
+  flex: 1 1 0;
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5);
+  width: 100%;
+  min-width: 40px;
+  height: 34px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.sm .face {
+  height: 28px;
+  padding: 0 var(--space-2);
+  min-width: 32px;
+}
+
+/* 小号的可点区域在上下各补一点 */
+.sm .input {
+  inset: -6px 0;
+  height: calc(100% + 12px);
+}
+
+@media (hover: hover) {
+  .option:hover .input:not(:disabled, :checked) + .face {
+    color: var(--text);
+    background: var(--surface-hover);
+  }
+}
+
+.checked .face {
+  background: var(--surface-raised);
+  color: var(--text);
+  font-weight: var(--weight-medium);
+  box-shadow:
+    0 0 0 1px rgb(var(--shadow-color) / 0.1),
+    0 1px 2px rgb(var(--shadow-color) / 0.12);
+}
+
+.input:focus-visible + .face {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: 1px;
+}
+
+.input:disabled + .face {
+  color: var(--text-disabled);
+}

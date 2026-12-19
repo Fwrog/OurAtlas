@@ -1,0 +1,218 @@
+/* 待整理：抽屉里的几叠卡片，一件一件就地补好。手机先行，不做成表格。 */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-2) 0 var(--space-6);
+}
+
+.lead {
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: var(--ui-sm);
+  line-height: 1.6;
+}
+
+.pile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pileTitle {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: var(--hand-subtitle);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.intro {
+  margin: 0 0 var(--space-1);
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: var(--ui-sm);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 一件：一张卡纸。补好后先淡出再拿掉，只在用户点了之后发生。 */
+.item {
+  position: relative;
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  background: var(--card);
+  border-radius: var(--radius-paper);
+  box-shadow: var(--shadow-card);
+  transition:
+    opacity var(--dur-fade) var(--ease-paper),
+    transform var(--dur-fade) var(--ease-paper);
+}
+
+.item[data-leaving] {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.name {
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  line-height: 1.4;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .name:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--line-soft);
+    text-underline-offset: 3px;
+  }
+}
+
+.name:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.when {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: var(--ui-xs);
+}
+
+/* 照片四周留白，像贴在卡片上的小相片 */
+.strip {
+  display: flex;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  padding: 3px;
+  background: var(--rice);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--line-soft);
+}
+
+.strip .thumb {
+  width: 52px;
+  height: 52px;
+}
+
+.thumb:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.emptyThumb {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--ink-faint);
+}
+
+.fix {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+/* 「先放着」靠右，不抢眼 */
+.later {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-1);
+}
+
+/* 对方写的几句：只露出开头几行 */
+.excerpt > p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.postponed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: var(--ui-sm);
+}
+
+@media (min-width: 768px) {
+  .thumb {
+    width: 80px;
+    height: 80px;
+  }
+
+  .strip .thumb {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

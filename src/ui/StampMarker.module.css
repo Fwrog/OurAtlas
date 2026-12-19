@@ -1,0 +1,277 @@
+/*
+ * 照片邮票。尺寸由 --stamp-w / --stamp-h 决定；齿孔用两层 mask 做出边缘的半圆缺口，
+ * 阴影放在不被 mask 剪掉的外层（filter: drop-shadow）。
+ */
+.stamp {
+  --stamp-w: 44px;
+  --stamp-h: 54px;
+  --stamp-pad: 3px;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--stamp-w);
+  height: var(--stamp-h);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+  vertical-align: top;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    transform var(--dur-fade) var(--ease-paper),
+    opacity var(--dur-fade) var(--ease-paper),
+    filter var(--dur-fade) var(--ease-paper);
+}
+
+.map[data-selected] {
+  --stamp-w: 60px;
+  --stamp-h: 74px;
+}
+
+.card {
+  --stamp-w: 96px;
+  --stamp-h: 118px;
+  --stamp-pad: 4px;
+}
+
+@media (max-width: 767px) {
+  .card {
+    --stamp-w: 84px;
+    --stamp-h: 104px;
+  }
+}
+
+/* 地图上的命中区扩到 48×58 */
+.map::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+}
+
+button.stamp,
+a.stamp {
+  cursor: pointer;
+}
+
+.stamp:focus-visible {
+  outline: none;
+}
+
+.stamp:focus-visible .paper:not(.layer),
+.stamp:focus-visible .wishSlot {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* 纸：白边与阴影；里面的 frame 被剪出齿孔 */
+.paper {
+  position: absolute;
+  inset: 0;
+  display: block;
+  filter: var(--shadow-stamp);
+}
+
+.frame {
+  --r: 2.2px;
+  --g: 7px;
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: var(--stamp-pad);
+  background: var(--card);
+  -webkit-mask:
+    radial-gradient(circle var(--r), #0000 96%, #000) calc(var(--g) / -2) calc(var(--g) / -2) / var(--g) var(--g) round,
+    linear-gradient(#000 0 0) center / calc(100% - var(--g)) calc(100% - var(--g)) no-repeat;
+  mask:
+    radial-gradient(circle var(--r), #0000 96%, #000) calc(var(--g) / -2) calc(var(--g) / -2) / var(--g) var(--g) round,
+    linear-gradient(#000 0 0) center / calc(100% - var(--g)) calc(100% - var(--g)) no-repeat;
+}
+
+.card .frame {
+  --r: 3px;
+  --g: 9px;
+}
+
+/* 照片铺在白边里面 */
+.pic {
+  position: absolute;
+  inset: var(--stamp-pad);
+  overflow: hidden;
+  background: var(--rice-deep);
+  /* 解密前占位上的地名首字 */
+  font-size: 18px;
+}
+
+.card .pic {
+  font-size: 34px;
+}
+
+/* 没有封面：低饱和蓝底，卡纸白的地名首字 */
+.blank .pic {
+  background: var(--blue);
+}
+
+.initial {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--on-blue);
+  font-family: var(--font-hand);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.card .initial {
+  font-size: 40px;
+}
+
+/* 多次到访：后面叠两层较早的封面 */
+.layer {
+  filter: var(--shadow-stamp) saturate(0.6);
+}
+
+.layer[data-layer='1'] {
+  transform: translate(-5px, 3px) rotate(-6deg);
+}
+
+.layer[data-layer='2'] {
+  transform: translate(4px, -2px) rotate(5deg);
+}
+
+.spare .pic {
+  background: var(--rice-deep);
+}
+
+/* 邮戳：一半落在纸外的地图上，照片偏暗时也看得见 */
+.postmark {
+  position: absolute;
+  z-index: 1;
+  top: -9px;
+  right: -13px;
+  line-height: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.card .postmark {
+  top: -12px;
+  right: -18px;
+}
+
+.map[data-variant='moment'] .postmark {
+  top: -12px;
+  right: -16px;
+}
+
+/* 数量徽章：左上角的酒红圆 */
+.badge {
+  position: absolute;
+  z-index: 2;
+  top: -6px;
+  left: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--wine);
+  box-shadow: 0 0 0 1.5px var(--card);
+  color: var(--on-wine);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.card .badge {
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  font-size: 12px;
+}
+
+/* 心愿：虚线的空邮票位，中间一个「愿」 */
+.wishSlot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.wishOutline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: rgb(252 250 245 / 0.5);
+  stroke: var(--blue-line);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.wishMark {
+  position: relative;
+  color: var(--blue);
+  font-family: var(--font-hand);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.card .wishMark {
+  font-size: 26px;
+}
+
+/* 选中：外圈一道墨线，下方出现地名标签 */
+.stamp[data-selected] .paper:not(.layer),
+.stamp[data-selected] .wishSlot {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.tag {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 8px);
+  left: 50%;
+  max-width: 12em;
+  padding: 2px 8px;
+  overflow: hidden;
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transform: translateX(-50%);
+}
+
+/* 别的年份：缩成一个小齿孔方块，仍然可以点 */
+.stamp[data-dimmed] {
+  transform: scale(0.42);
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+.stamp[data-dimmed] .postmark,
+.stamp[data-dimmed] .badge,
+.stamp[data-dimmed] .layer,
+.stamp[data-dimmed] .tag {
+  display: none;
+}
+
+/* 缩小以后命中区仍然保持 48×58 */
+.map[data-dimmed]::after {
+  inset: -42px -35px;
+}

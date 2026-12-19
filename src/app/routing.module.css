@@ -1,0 +1,65 @@
+/* 换页时顶上的一道航空信斜纹：等 150ms 还没好才出现 */
+.progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: var(--z-toast);
+  height: 3px;
+  background: var(--airmail-stripe);
+  background-size: 54px 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fade) var(--ease-paper);
+}
+
+.progress[data-shown] {
+  opacity: 1;
+  animation: stripe-run 900ms linear infinite;
+}
+
+@keyframes stripe-run {
+  to {
+    background-position: 54px 0;
+  }
+}
+
+/* 首次打开：一张米色的纸，过一会儿才出一行小字 */
+.loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--rice);
+}
+
+.loadingText {
+  color: var(--ink-faint);
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  opacity: 0;
+  animation: loading-in var(--dur-fade) var(--ease-paper) 500ms forwards;
+}
+
+@keyframes loading-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.error {
+  display: grid;
+  place-items: center;
+  min-height: 60dvh;
+  padding: var(--space-8) var(--space-5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress[data-shown] {
+    animation: none;
+  }
+
+  .loadingText {
+    animation-duration: 1ms;
+  }
+}

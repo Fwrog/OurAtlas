@@ -1,0 +1,11 @@
+/* 邮票下面的两行小字：最近一次的时间；没坐标的再加一个小标记 */
+.noteLine {
+  display: block;
+}
+
+.unmapped {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--blue);
+}

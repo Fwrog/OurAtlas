@@ -1,0 +1,147 @@
+/*
+ * 邮戳。墨色与底色可以从外面用 --postmark-ink / --postmark-approx-ink / --postmark-fill 覆盖。
+ */
+.postmark {
+  --pm-ink: var(--postmark-ink, var(--wine));
+  --pm-text: var(--postmark-ink, var(--wine));
+  --pm-badge: var(--wine);
+  --pm-fill: var(--postmark-fill, transparent);
+
+  display: inline-block;
+  flex: none;
+  overflow: visible;
+  vertical-align: middle;
+  color: var(--pm-ink);
+  -webkit-user-select: none;
+  user-select: none;
+  transition: opacity var(--dur-fade) var(--ease-paper);
+}
+
+.ring {
+  fill: none;
+  stroke: var(--pm-ink);
+}
+
+.solid {
+  fill: var(--pm-ink);
+}
+
+.face {
+  fill: var(--pm-fill);
+}
+
+.text {
+  fill: var(--pm-text);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hand {
+  font-family: var(--font-hand);
+}
+
+/* 大约：换成浅一号的实色墨（歪斜的角度写在 transform 上）。用实色而不是透明度，任何底上都看得清。 */
+.approx {
+  --pm-ink: var(--postmark-approx-ink, var(--wine-approx));
+  --pm-text: var(--postmark-approx-ink, var(--wine-approx));
+}
+
+/* 时间待补：很淡的环。不用红色警示，只是墨没吃上。 */
+.unknown .ring {
+  opacity: 0.34;
+}
+
+.unknown .text {
+  opacity: 0.6;
+}
+
+/* 叠在后面的几枚 */
+.behind {
+  opacity: 0.5;
+}
+
+/* 数量 */
+.badge circle {
+  fill: var(--pm-badge);
+  stroke: var(--card);
+  stroke-width: 2.5;
+}
+
+.badge text {
+  fill: var(--card);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 纪念戳：外面一圈波纹带，带内垫一层酒红浅底 */
+.waveBand {
+  fill: var(--wine-wash);
+  fill-opacity: 0.6;
+}
+
+.waveLine {
+  fill: none;
+  stroke: var(--pm-ink);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.unknown .waveLine {
+  opacity: 0.4;
+}
+
+/* 心愿：还没盖下去的戳位，低饱和蓝的虚线 */
+.wish {
+  --pm-ink: var(--postmark-ink, var(--blue-line));
+  --pm-text: var(--postmark-ink, var(--blue));
+  --pm-badge: var(--blue);
+}
+
+/* 讲到但还没去过：铅笔色的虚线，静止不动。只有「正在放置」才转，两种意思不混。 */
+.mentioned {
+  --pm-ink: var(--postmark-ink, var(--ink-soft));
+}
+
+/* 正在放置：虚线缓缓转动，提示「还没落定」 */
+.draftRing {
+  transform-origin: 50px 50px;
+  animation: settle 9s linear infinite;
+}
+
+@keyframes settle {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draftRing {
+    animation: none !important;
+  }
+}
+
+/* 选中：外面一圈墨线，戳面垫上卡纸白 */
+.halo {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+}
+
+.selected {
+  --pm-fill: var(--postmark-fill, var(--card));
+}
+
+/* 筛选之外：褪成雾蓝 */
+.dimmed {
+  --pm-ink: var(--blue-line);
+  --pm-text: var(--ink-soft);
+  --pm-badge: var(--ink-soft);
+  opacity: 0.55;
+}
+
+.dimmed .approx {
+  --pm-ink: var(--blue-line);
+  --pm-text: var(--ink-soft);
+}

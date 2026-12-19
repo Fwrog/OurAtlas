@@ -1,0 +1,106 @@
+.year {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: var(--hand-title);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.count {
+  color: var(--ink-faint);
+  font-size: var(--ui-sm);
+}
+
+.hint {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--ui-sm);
+  line-height: 1.6;
+}
+
+/* 一叠：上面一张明信片，后面露出还没翻到的纸边 */
+.pile {
+  position: relative;
+  isolation: isolate;
+  max-width: 420px;
+  margin-bottom: var(--space-2);
+  touch-action: pan-y;
+}
+
+.edge {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  pointer-events: none;
+}
+
+.edge[data-edge='1'] {
+  transform: translate(6px, 6px) rotate(0.6deg);
+}
+
+.edge[data-edge='2'] {
+  z-index: -2;
+  transform: translate(11px, 11px) rotate(1.2deg);
+}
+
+.top {
+  position: relative;
+}
+
+.top[data-enter='next'] {
+  animation: from-right var(--dur-slide) var(--ease-paper);
+}
+
+.top[data-enter='prev'] {
+  animation: from-left var(--dur-slide) var(--ease-paper);
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top[data-enter] {
+    animation: none;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.position {
+  min-width: 3.5em;
+  color: var(--ink-soft);
+  font-size: var(--ui-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}

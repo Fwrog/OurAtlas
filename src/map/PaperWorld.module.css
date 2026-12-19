@@ -1,0 +1,20 @@
+.land {
+  fill: var(--rice);
+  stroke: var(--blue-line);
+  stroke-opacity: 0.5;
+  stroke-width: 0.13;
+  animation: land-in var(--dur-slide) var(--ease-paper);
+}
+
+.graticule {
+  fill: none;
+  stroke: rgb(94 119 145 / 0.16);
+  stroke-width: 0.16;
+  stroke-dasharray: 0.6 0.6;
+}
+
+@keyframes land-in {
+  from {
+    opacity: 0;
+  }
+}

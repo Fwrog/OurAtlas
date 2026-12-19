@@ -1,0 +1,67 @@
+name: 发布 OurAtlas
+
+on:
+  push:
+    branches: [main, shares]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ouratlas-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # 网页构建不需要 CLI 的 ffmpeg 二进制文件。
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - name: 只发布有效分享，清理过期文件
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e _shares
+          # 空结果表示首次发布；认证或网络错误必须中止，不将其当成空分支。
+          remote=$(git ls-remote --heads origin refs/heads/shares)
+          if [[ -n "$remote" ]]; then
+            git fetch --no-tags --depth=1 origin refs/heads/shares
+            git worktree add --detach _shares FETCH_HEAD
+          fi
+
+          expired="$RUNNER_TEMP/expired"
+          node --import tsx scripts/cleanup-shares.ts > "$expired"
+          if [[ -s "$expired" ]]; then
+            # 仅更新已检出的基线，不覆盖检出后新建的分享。commit-tree 不传 -p，不保留父提交。
+            head=$(git -C _shares rev-parse HEAD)
+            git -C _shares rm --quiet -r --pathspec-from-file="$expired"
+            tree=$(git -C _shares write-tree)
+            sha=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -m 更新)
+            git push --force-with-lease=refs/heads/shares:"$head" origin "$sha:refs/heads/shares"
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

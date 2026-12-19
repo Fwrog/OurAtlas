@@ -1,0 +1,177 @@
+/*
+ * 邮编格日期：照中国信封上的邮编格画，酒红的格子线。
+ * --cell 是一格的宽度；每段的格数由组件写进 --cells。
+ */
+.postcode {
+  --cell: 30px;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-areas:
+    'preview label'
+    'preview cells'
+    'preview extras';
+  column-gap: var(--space-4);
+  row-gap: var(--space-2);
+  align-items: start;
+  min-width: 0;
+}
+
+.noPreview {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'label'
+    'cells'
+    'extras';
+}
+
+.label {
+  grid-area: label;
+  color: var(--ink-soft);
+  font-size: var(--ui-sm);
+  line-height: 1.4;
+}
+
+.preview {
+  grid-area: preview;
+  align-self: center;
+  line-height: 0;
+}
+
+.cells {
+  grid-area: cells;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) 4px;
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cell {
+  width: calc(var(--cell) * var(--cells) + 3px);
+  height: 44px;
+  padding: 0 0 0 calc((var(--cell) - 0.6em) / 2);
+  border: 1.5px solid var(--wine);
+  border-radius: 0;
+  background-color: var(--card);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(var(--cell) - 1.5px),
+    var(--wine) calc(var(--cell) - 1.5px) var(--cell)
+  );
+  background-size: calc(var(--cell) * (var(--cells) - 1)) 100%;
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: calc(var(--cell) - 0.6em);
+  line-height: 1;
+  caret-color: var(--wine);
+  overflow: hidden;
+  appearance: none;
+}
+
+.cell:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--focus);
+}
+
+.cell[aria-invalid='true'] {
+  border-style: dashed;
+}
+
+.cell:disabled {
+  opacity: 0.5;
+}
+
+.unit {
+  color: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+}
+
+.extras {
+  grid-area: extras;
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.note {
+  max-width: 24em;
+}
+
+.problem {
+  color: var(--ink);
+  font-size: var(--ui-sm);
+  line-height: 1.5;
+}
+
+.problem::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 1px 0;
+  border-radius: 50%;
+  background: var(--wine);
+  vertical-align: middle;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.source {
+  color: var(--ink-faint);
+  font-size: var(--ui-sm);
+}
+
+.clear {
+  margin-left: auto;
+}
+
+/* 窄屏：邮戳预览缩小后挪到右上角，三段格子（约 324px）留在一行 */
+@media (max-width: 479px) {
+  .postcode {
+    grid-template-columns: minmax(0, 1fr) 48px;
+    grid-template-areas:
+      'label preview'
+      'cells cells'
+      'extras extras';
+  }
+
+  .noPreview {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'label'
+      'cells'
+      'extras';
+  }
+
+  .preview {
+    align-self: end;
+  }
+
+  .preview svg {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* 一段时间：开始与结束上下排 */
+.range {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}

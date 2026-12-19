@@ -1,0 +1,357 @@
+/*
+ * 暗房：深墨蓝底（不是纯黑），照片不加白边、不旋转。
+ * 跟手的位移和缩放由组件直接写在根元素的 CSS 变量上（--dx --dy --zs --zx --zy --close-s --backdrop），
+ * 松手后的吸附由 data-animate 打开过渡。
+ */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-viewer);
+  color: var(--darkroom-text);
+  overscroll-behavior: contain;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root:focus {
+  outline: none;
+}
+
+.root :focus-visible {
+  outline-color: var(--focus-on-dark);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--darkroom);
+  opacity: var(--backdrop, 1);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.strip {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(var(--dx, 0px), 0, 0);
+  will-change: transform;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+}
+
+.slide[data-current] .media {
+  transform: translate3d(var(--zx, 0px), calc(var(--zy, 0px) + var(--dy, 0px)), 0)
+    scale(calc(var(--zs, 1) * var(--close-s, 1)));
+  transform-origin: 50% 50%;
+}
+
+.root[data-animate='true'] .strip {
+  transition: transform 240ms var(--ease-paper);
+}
+
+.root[data-animate='true'] .slide[data-current] .media,
+.root[data-animate='true'] .backdrop {
+  transition:
+    transform 200ms var(--ease-paper),
+    opacity 200ms var(--ease-paper);
+}
+
+.root[data-zoomed='true'] .stage {
+  cursor: grab;
+}
+
+/* 照片在暗房里不垫集邮册内页色 */
+.slide .reveal {
+  background: transparent;
+}
+
+.slide .reveal > span {
+  color: var(--darkroom-soft);
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0 0 0 4px;
+  border: 1.5px solid var(--darkroom-text);
+  border-radius: 50%;
+  background: rgb(24 32 43 / 0.72);
+  color: var(--darkroom-text);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .play:hover {
+    background: rgb(24 32 43 / 0.9);
+  }
+}
+
+.failed {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  max-width: min(28em, calc(100vw - 48px));
+  margin: 0;
+  padding: 12px 16px;
+  background: rgb(24 32 43 / 0.88);
+  color: var(--darkroom-text);
+  font-size: var(--ui-base);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.empty {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  translate: 0 -50%;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  color: var(--darkroom-text);
+}
+
+/* ── 界面：默认隐藏，点一下出现 ─────────────────────────── */
+.chrome {
+  transition: opacity var(--dur-fade) var(--ease-paper);
+}
+
+.root[data-chrome-visible='false'] .chrome,
+.root[data-gesture='close'] .chrome,
+.root[data-gesture='pinch'] .chrome {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 用键盘 Tab 到的按钮总是看得见（组件也会同时把界面亮出来） */
+.root .chrome:focus-within {
+  opacity: 1;
+}
+
+.top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: calc(56px + var(--safe-top));
+  padding: var(--safe-top) max(6px, var(--safe-right)) 0 max(6px, var(--safe-left));
+  background: rgb(24 32 43 / 0.88);
+}
+
+.counter {
+  font-size: var(--ui-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--darkroom-soft);
+}
+
+.menu {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.prev {
+  left: max(8px, var(--safe-left));
+}
+
+.next {
+  right: max(8px, var(--safe-right));
+}
+
+.bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 45dvh;
+  overflow-y: auto;
+  padding: 16px max(16px, var(--safe-right)) calc(16px + var(--safe-bottom)) max(16px, var(--safe-left));
+  background: rgb(24 32 43 / 0.88);
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.caption {
+  --postmark-ink: var(--wine-on-dark);
+  --postmark-approx-ink: var(--wine-approx-on-dark);
+  max-width: var(--measure);
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  line-height: var(--leading-caption);
+  color: var(--darkroom-text);
+}
+
+.caption a {
+  color: var(--focus-on-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 胶片条：只在桌面出现 */
+.film {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .film {
+    display: flex;
+    gap: 4px;
+    height: 52px;
+    padding: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .film::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.thumb {
+  position: relative;
+  flex: 0 0 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: rgb(236 230 218 / 0.08);
+  opacity: 0.72;
+  cursor: pointer;
+}
+
+.thumb[aria-current='true'] {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--darkroom-text);
+}
+
+@media (hover: hover) {
+  .thumb:hover {
+    opacity: 1;
+  }
+}
+
+.thumb .thumbImage {
+  background: transparent;
+}
+
+.thumbNumber {
+  font-size: var(--ui-xs);
+  color: var(--darkroom-soft);
+}
+
+/* ── 信息层：按 i 或上滑打开 ──────────────────────────── */
+.info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 72dvh;
+  overflow-y: auto;
+  padding: 8px max(16px, var(--safe-right)) calc(24px + var(--safe-bottom)) max(16px, var(--safe-left));
+  background: var(--darkroom);
+  border-top: 1px solid rgb(169 179 192 / 0.3);
+  color: var(--darkroom-text);
+  animation: info-in var(--dur-slide) var(--ease-paper);
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.info:focus {
+  outline: none;
+}
+
+.info a {
+  color: var(--focus-on-dark);
+}
+
+@media (min-width: 1100px) {
+  .info {
+    top: 0;
+    left: auto;
+    width: 380px;
+    max-height: none;
+    padding-top: calc(8px + var(--safe-top));
+    border-top: 0;
+    border-left: 1px solid rgb(169 179 192 / 0.3);
+    animation-name: info-in-side;
+  }
+}
+
+.infoHead {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.textButton {
+  min-height: var(--touch-target);
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--focus-on-dark);
+  font-size: var(--ui-base);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@keyframes info-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@keyframes info-in-side {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}

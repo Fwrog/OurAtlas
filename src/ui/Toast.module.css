@@ -1,0 +1,114 @@
+.region {
+  position: fixed;
+  z-index: var(--z-toast);
+  left: 0;
+  right: 0;
+  /* 手机上让出底栏 */
+  bottom: calc(var(--space-5) + max(var(--safe-bottom), var(--bottom-nav-height, 0px)));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0 var(--space-4);
+  list-style: none;
+  pointer-events: none;
+}
+
+.item {
+  max-width: 100%;
+  pointer-events: auto;
+  animation: toast-in var(--dur-fade) var(--ease-paper);
+}
+
+/* 一张纸条：卡纸白、墨色字。报错在左边多一道铁锈红。 */
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: max-content;
+  max-width: min(480px, 100%);
+  min-height: 44px;
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-drawer);
+  font-size: var(--ui-base);
+  line-height: var(--leading-snug);
+}
+
+.icon {
+  flex: none;
+  margin-top: 2px;
+}
+
+.success .icon {
+  color: var(--blue);
+}
+
+.error .icon {
+  color: var(--danger);
+}
+
+.error {
+  box-shadow:
+    inset 3px 0 0 var(--danger),
+    var(--shadow-drawer);
+}
+
+.message {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 1px;
+  overflow-wrap: anywhere;
+}
+
+.action,
+.dismiss {
+  flex: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  margin: -3px 0;
+  border-radius: var(--radius-paper);
+  color: var(--blue);
+}
+
+/* 可点区域补到 40px 以上 */
+.action::before,
+.dismiss::before {
+  content: '';
+  position: absolute;
+  inset: -8px -2px;
+}
+
+.action {
+  padding: 0 var(--space-2);
+  font-size: var(--ui-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
+
+.dismiss {
+  width: 28px;
+  color: var(--ink-soft);
+}
+
+@media (hover: hover) {
+  .action:hover,
+  .dismiss:hover {
+    background: var(--hover-wash);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

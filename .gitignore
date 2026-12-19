@@ -1,0 +1,29 @@
+# 原始素材与密钥：永远不进仓库（仓库里只放加密后的 vault/）
+/media/
+/.secrets/
+# 本机演示库（npm run demo:seed 生成，口令写在 .demo/README.txt）
+/.demo/
+*.local
+.env*
+/OurAtlas*.zip
+
+# 不把临时文件、未加密的导出或其他误放的原件纳入版本控制。
+/vault/*
+!/vault/vault.json
+!/vault/public.json
+!/vault/index.enc
+!/vault/blobs/
+/vault/blobs/**
+!/vault/blobs/??/
+!/vault/blobs/??/*.enc
+
+# 分享包位于独立的 shares 分支，本地开发时落在这个目录
+/shares/
+
+node_modules/
+dist/
+.vite/
+coverage/
+*.log
+.DS_Store
+Thumbs.db

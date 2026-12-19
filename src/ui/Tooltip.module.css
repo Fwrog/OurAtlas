@@ -1,0 +1,67 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.bubble {
+  position: absolute;
+  z-index: var(--z-menu);
+  width: max-content;
+  max-width: 240px;
+  padding: var(--space-1-5) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--text-on-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-snug);
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    visibility 0s linear var(--duration-fast);
+}
+
+.top {
+  bottom: calc(100% + 6px);
+}
+
+.bottom {
+  top: calc(100% + 6px);
+}
+
+.center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.start {
+  left: 0;
+}
+
+.end {
+  right: 0;
+}
+
+/* 悬停稍等一下再出现；键盘聚焦立即出现 */
+.wrap:hover .bubble {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 400ms, 400ms;
+}
+
+.wrap:focus-within .bubble {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s, 0s;
+}
+
+.wrap.dismissed .bubble {
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, 0s;
+}

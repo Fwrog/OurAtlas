@@ -1,0 +1,223 @@
+/*
+ * TextInput / TextArea / Select 共用的输入框外观。
+ * box：卡纸底、一圈雾蓝线（设置页、对话框里）；line：只有一道下划线（写在信纸里）；
+ * letter：多行，无边无底，书写时显示信纸横线。
+ */
+.control {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--blue-line);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--ui-base);
+  line-height: var(--leading-snug);
+  appearance: none;
+  transition:
+    border-color var(--dur-press) var(--ease-paper),
+    box-shadow var(--dur-press) var(--ease-paper);
+}
+
+/* iOS 上输入框字号小于 16px 会在聚焦时放大页面 */
+@media (pointer: coarse) {
+  .control {
+    font-size: var(--ui-input);
+  }
+}
+
+@media (hover: hover) {
+  .control:hover:not(:disabled, :focus) {
+    border-color: var(--ink-soft);
+  }
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 1px var(--focus);
+}
+
+.control:disabled {
+  background: var(--rice-deep);
+  color: var(--ink-disabled);
+  border-color: var(--line-strong);
+  cursor: not-allowed;
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.control[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 1px var(--danger);
+}
+
+.control[readonly] {
+  background: var(--rice-deep);
+}
+
+/* 两个人写的内容：用文楷 */
+.hand {
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+}
+
+.sm {
+  min-height: var(--control-height-sm);
+  padding: 0 var(--space-2);
+  font-size: var(--ui-sm);
+}
+
+.lg {
+  min-height: var(--control-height-lg);
+  padding: 0 var(--space-4);
+  font-size: var(--ui-input);
+}
+
+.hand.lg {
+  font-size: 1.25rem;
+}
+
+/* 下划线：写在信纸里的单行字段（标题、口令、地点称呼）。下划线对比 4.4:1，聚焦时变成 2px 焦点色。 */
+.line {
+  padding-left: 0;
+  padding-right: 0;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+}
+
+.line:focus {
+  border-color: var(--focus);
+  box-shadow: 0 1px 0 0 var(--focus);
+}
+
+.line[aria-invalid='true']:focus {
+  box-shadow: 0 1px 0 0 var(--danger);
+}
+
+.line:disabled,
+.line[readonly] {
+  background: transparent;
+  border-style: dashed;
+}
+
+/* 多行 */
+.textarea {
+  padding: var(--space-2) var(--space-3);
+  line-height: var(--leading-normal);
+  resize: none;
+  overflow-y: hidden;
+}
+
+.textarea.hand {
+  line-height: var(--leading-hand);
+}
+
+/* 信纸上的书写区：无边无底，字的颜色与插入光标用作者的墨色（--ink-author） */
+.letter {
+  --line-h: calc(1em * var(--leading-hand));
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-author, var(--ink));
+  caret-color: var(--ink-author, var(--ink));
+  font-family: var(--font-hand);
+  font-size: var(--hand-body);
+  line-height: var(--leading-hand);
+}
+
+.letter:focus {
+  box-shadow: none;
+}
+
+.letter:disabled {
+  background: transparent;
+}
+
+/* 书写时的信纸横线：每行底下一道，随内容滚动 */
+.ruled {
+  background-image: linear-gradient(transparent calc(var(--line-h) - 1px), var(--rule) 0);
+  background-size: 100% var(--line-h);
+  background-attachment: local;
+}
+
+/* 带前后缀的输入框 */
+.wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.wrap .control {
+  flex: 1;
+}
+
+.affix {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+
+.affix > * {
+  pointer-events: auto;
+}
+
+.prefix {
+  left: var(--space-3);
+}
+
+.line ~ .prefix,
+.wrap:has(.line) .prefix {
+  left: 0;
+}
+
+.suffix {
+  right: var(--space-1);
+}
+
+.hasPrefix {
+  padding-left: calc(var(--space-3) + 18px + var(--space-2));
+}
+
+.hasPrefix.line {
+  padding-left: calc(18px + var(--space-2));
+}
+
+.hasSuffix {
+  padding-right: calc(var(--control-height) + var(--space-1));
+}
+
+/* 下拉 */
+.select {
+  padding-right: calc(var(--space-3) + 20px);
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.selectWrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.chevron {
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  color: var(--ink-soft);
+  pointer-events: none;
+}

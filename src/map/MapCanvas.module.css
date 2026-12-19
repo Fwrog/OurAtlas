@@ -1,0 +1,255 @@
+/*
+ * 地图画布与上面的标记层。底图颜色写在 basemaps.ts（WebGL 读不到 CSS 变量），这里只管 DOM 里的东西。
+ * 外壳的大地图用这些变量让位（嵌在页面里的小地图都不设，用缺省值）：
+ * --map-controls-bottom / --map-controls-right：缩放按钮让到日期轮上面。
+ * --map-legend-bottom：连线说明让到日期轮上面。
+ * --map-legend-left / --map-legend-max：连线说明和底图提示放在抽屉旁边露出来的那段地图正中，不被信纸挡住。
+ * --map-message-top / --map-message-bottom：底图提示的上下位置（手机上让开刘海和角落的按钮）。
+ */
+.root {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--sea);
+}
+
+.root .canvas,
+.marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.picking :global(.maplibregl-canvas) {
+  cursor: crosshair;
+}
+
+.canvas :global(.maplibregl-ctrl.maplibregl-ctrl-attrib) {
+  background-color: rgb(252 250 245 / 0.9);
+  font-size: var(--ui-xs);
+}
+
+/* 嵌在页面里的小地图：提示「两指拖动」的纸条，不用深色遮罩 */
+.canvas :global(.maplibregl-cooperative-gesture-screen) {
+  background: rgb(243 238 228 / 0.88);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  line-height: var(--leading-caption);
+  padding: var(--space-4);
+}
+
+.marks {
+  pointer-events: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+/* 精度范围：「大约在这一片」，用「大约」的浅墨虚线圈出一片极淡的酒红，不是针尖 */
+.area {
+  fill: var(--wine-faint);
+  stroke: var(--wine-approx);
+  stroke-opacity: 0.6;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+/* 心愿的范围：只有一圈雾蓝虚线 */
+.wishArea {
+  fill: none;
+  stroke: var(--wish);
+}
+
+.dimmedArea {
+  opacity: 0.35;
+}
+
+.link {
+  fill: none;
+  stroke: var(--wine);
+  stroke-width: 1.5;
+  stroke-opacity: 0.8;
+  stroke-linecap: round;
+}
+
+/* 每个标记挂在一个 0×0 的锚点上，锚点由脚本逐帧平移；标记自己居中立在锚点上 */
+.slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.slot > :is(button, a) {
+  pointer-events: auto;
+}
+
+.raised {
+  z-index: 3;
+}
+
+.sunken {
+  z-index: 0;
+}
+
+.slot:focus-within,
+.slot:hover {
+  z-index: 4;
+}
+
+/* 解锁后第一次进入：邮票依次轻轻盖下 */
+.arrive > * {
+  animation: stamp-arrive 240ms var(--ease-stamp) both;
+  animation-delay: var(--arrive-delay, 0ms);
+}
+
+@keyframes stamp-arrive {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+/* 只有邮戳的旧样式（公开页、分享页、选地点） */
+.mark {
+  position: relative;
+  flex: none;
+  border-radius: 50%;
+  line-height: 1;
+  --postmark-fill: var(--card);
+  filter: drop-shadow(0 2px 3px rgb(var(--shadow-color) / 0.14));
+}
+
+.cluster {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 3px double var(--wine);
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: -4px 3px 0 -1px var(--card), -4px 3px 0 var(--wine);
+  font-weight: 700;
+  color: var(--wine);
+}
+
+.cluster:enabled {
+  pointer-events: auto;
+}
+
+.label {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 10em;
+  padding: var(--space-1) var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: var(--hand-caption);
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (hover: hover) {
+  button.mark:hover .label,
+  .cluster:enabled:hover {
+    background: var(--wine);
+    color: var(--on-wine);
+  }
+}
+
+/* 锚在邮票旁边的明信片：外层逐帧平移，里层从邮票的位置长出来 */
+.popup {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: min(360px, calc(100% - 24px));
+  pointer-events: auto;
+}
+
+.popupBody {
+  transform-origin: var(--origin, 50% 50%);
+  animation: popup-in 280ms var(--ease-paper);
+}
+
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-3deg);
+  }
+}
+
+.controls {
+  position: absolute;
+  right: var(--map-controls-right, calc(var(--space-4) + var(--safe-right)));
+  bottom: var(--map-controls-bottom, calc(var(--space-10) + var(--safe-bottom)));
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.zoom,
+.controls > button {
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-paper);
+}
+
+.zoom {
+  display: grid;
+}
+
+.zoom > button + button {
+  border-top: 1px solid var(--rule);
+}
+
+.message,
+.legend {
+  position: absolute;
+  bottom: var(--space-2);
+  left: var(--map-legend-left, 50%);
+  z-index: 2;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: var(--map-legend-max, calc(100% - 80px));
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  color: var(--ink-soft);
+  font-size: var(--ui-xs);
+}
+
+.legend {
+  bottom: var(--map-legend-bottom, var(--space-2));
+}
+
+.message {
+  top: var(--map-message-top, var(--space-3));
+  bottom: var(--map-message-bottom, auto);
+}
+
+.message button {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

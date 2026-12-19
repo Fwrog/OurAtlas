@@ -1,0 +1,142 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+  background: var(--scrim);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: fade var(--duration-normal) var(--ease-out);
+}
+
+.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100dvh - var(--space-12));
+  margin: auto;
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  box-shadow: var(--shadow-drawer);
+  outline: none;
+  animation: rise var(--dur-fade) var(--ease-paper);
+}
+
+.sm {
+  max-width: 380px;
+}
+
+.md {
+  max-width: 480px;
+}
+
+.lg {
+  max-width: 640px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-2) var(--space-6);
+}
+
+.title {
+  padding-top: 3px;
+  font-family: var(--font-hand);
+  font-size: var(--hand-subtitle);
+  font-weight: var(--weight-bold);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.close {
+  flex: none;
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--space-2) var(--space-6) var(--space-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.description {
+  color: var(--text-secondary);
+  line-height: var(--leading-normal);
+}
+
+.description:not(:last-child) {
+  margin-bottom: var(--space-4);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6) var(--space-5);
+}
+
+/* 手机：贴底升起，占满宽度 */
+@media (max-width: 767px) {
+  .overlay {
+    align-items: flex-end;
+    padding: var(--space-10) 0 0;
+  }
+
+  .dialog,
+  .sm,
+  .md,
+  .lg {
+    max-width: none;
+    max-height: calc(100dvh - var(--space-10));
+    margin: auto 0 0;
+    border-radius: var(--radius-drawer) var(--radius-drawer) 0 0;
+    padding-bottom: var(--safe-bottom);
+    animation: slide-up var(--dur-slide) var(--ease-paper);
+  }
+
+  .header {
+    padding-left: var(--space-5);
+  }
+
+  .body {
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
+  }
+
+  .footer {
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
+  }
+
+  .footer > * {
+    flex: 1 1 auto;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}

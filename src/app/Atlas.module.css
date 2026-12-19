@@ -1,0 +1,242 @@
+/* 背后的大地图：邮票、日期轮、角落里的小纸条和信封。 */
+.layer {
+  /* 底图出问题时的提示条（在地图组件里）：避开刘海和状态栏 */
+  --map-message-top: calc(var(--space-3) + var(--map-safe-top, 0px));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--sea);
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+/* 地图那块代码还在路上：一片海色，稍等一下才出字，快的时候什么也看不见 */
+.unfolding {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--sea);
+}
+
+.unfolding span {
+  color: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  opacity: 0;
+  animation: unfolding-in var(--dur-fade) var(--ease-paper) 600ms forwards;
+}
+
+@keyframes unfolding-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── 左上角：没放上地图的小纸条、那年今日的信封 ── */
+.slips {
+  position: absolute;
+  top: calc(var(--space-4) + var(--map-safe-top, 0px));
+  left: calc(var(--space-4) + var(--safe-left));
+  z-index: var(--z-map-ui);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: min(320px, calc(100% - 120px));
+  pointer-events: none;
+}
+
+.notice {
+  max-width: 100%;
+  pointer-events: auto;
+}
+
+.notice:empty {
+  display: none;
+}
+
+.slip,
+.envelope {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  font-size: var(--ui-sm);
+  line-height: 1.4;
+  text-decoration: none;
+  pointer-events: auto;
+  transition:
+    background-color var(--dur-press) var(--ease-paper),
+    box-shadow var(--dur-press) var(--ease-paper);
+}
+
+/* 小纸条：左边一道铅笔虚线，像夹在地图边上的便签 */
+.slip {
+  border-left: 2px dashed var(--blue-line);
+  color: var(--ink-soft);
+  transform: rotate(-0.8deg);
+}
+
+/* 信封：航空信的斜纹边 */
+.envelope {
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    var(--airmail-stripe) border-box var(--card);
+  border: 3px solid transparent;
+  color: var(--wine);
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+  transform: rotate(0.6deg);
+}
+
+@media (hover: hover) {
+  .slip:hover,
+  .envelope:hover {
+    box-shadow: var(--shadow-raised);
+  }
+}
+
+.slip:focus-visible,
+.envelope:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ── 正中：空地图的邀请 ── */
+.center {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-map-ui);
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  pointer-events: none;
+}
+
+.center > * {
+  max-width: 420px;
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  pointer-events: auto;
+}
+
+/* ── 底部：在一起的天数、翻开这一年、日期轮 ── */
+.dock {
+  position: absolute;
+  bottom: var(--space-6);
+  left: 50%;
+  z-index: var(--z-map-ui);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: min(560px, calc(100% - 2 * var(--space-4)));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.dockNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  pointer-events: auto;
+}
+
+.together,
+.yearLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-paper);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-hand);
+  font-size: var(--hand-caption);
+}
+
+.together {
+  color: var(--wine);
+}
+
+.yearLink {
+  position: relative;
+  min-height: var(--touch-target);
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.yearLink:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@media (hover: hover) {
+  .yearLink:hover {
+    color: var(--ink);
+  }
+}
+
+.dial {
+  width: 100%;
+  pointer-events: auto;
+}
+
+@media (max-width: 767px) {
+  /*
+   * 手机：顶上一排是小号的名字和「找一找」「…」，第二排是小纸条；提示条放在第二排会被纸条盖住。
+   * 地图页上把它放到缩放按钮上面（离拇指也近）；抽屉开着时地图只露出上半截，就放在角落按钮下面。
+   */
+  .layer[data-layout='map'] {
+    --map-message-top: auto;
+    --map-message-bottom: calc(var(--map-controls-bottom, var(--space-10)) + 2 * var(--control-height) + var(--space-3));
+  }
+
+  .layer[data-layout='sheet'] {
+    --map-message-top: calc(var(--space-3) + var(--map-safe-top, 0px) + var(--touch-target) + var(--space-2));
+  }
+
+  /* 左上角有小号的名字，纸条排在它下面 */
+  .slips {
+    top: calc(var(--space-3) + var(--map-safe-top, 0px) + var(--touch-target) + var(--space-2));
+    right: calc(var(--space-3) + var(--safe-right));
+    left: calc(var(--space-3) + var(--safe-left));
+    max-width: none;
+  }
+
+  .dock {
+    bottom: var(--space-4);
+    width: calc(100% - 2 * var(--space-3));
+  }
+}
+
+@media (orientation: landscape) and (max-height: 499px) {
+  .dock {
+    bottom: var(--space-2);
+    width: min(480px, calc(100% - 2 * var(--space-3)));
+  }
+
+  .together {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unfolding span {
+    animation-duration: 1ms;
+  }
+}

@@ -1,0 +1,13 @@
+.voices {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.mine {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.edit {
+  justify-self: end;
+}
